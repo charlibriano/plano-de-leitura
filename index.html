@@ -1264,6 +1264,9 @@
       [data-panel="Hoje"] > h2,
       [data-panel="Hoje"] .guidedBox{display:none}
       .hojeM{display:flex;flex-direction:column;gap:12px}
+      /* devocional aberto no celular: a tela Hoje vira o devocional, para não
+         empilhar rolagem de página com rolagem do estudo */
+      .hojeM.devoAberto > :not(.hojeHero){display:none}
 
       .hojeHero{position:relative;border-radius:22px;overflow:hidden;background:#3B2219;min-height:172px;display:flex;flex:none}
       .hojeHero > svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1277,6 +1280,19 @@
       .hojeHero.aberto > svg{opacity:.25}
       .hojeHero.aberto .hojeFrase{font-size:16px}
       .hojeHero.aberto .hojePergunta{display:block}
+      /* estudo do devocional: rola dentro do próprio cartão, para a tela Hoje não virar uma página longa */
+      .hojeEstudo{display:none;max-height:min(48vh,430px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+      .hojeHero.aberto .hojeEstudo{display:block}
+      .hojeHero.comEstudo .hojeFrase,.hojeHero.comEstudo .hojePergunta{display:none}
+      .devoTema{margin:0 0 10px;font-family:var(--serif);font-size:19px;line-height:1.25;color:#fff;font-weight:600}
+      .devoEstudo p{margin:0 0 10px;font-size:14.5px;line-height:1.62;color:#F0E4D4}
+      .devoVers{margin:0 0 12px;padding:10px 12px;border-left:3px solid #E0B04F;border-radius:0 10px 10px 0;background:rgba(255,255,255,.07);font-family:var(--serif);font-size:15px;line-height:1.5;color:#FFF3DE}
+      .devoVers cite{display:block;margin-top:6px;font-family:var(--ui);font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#E0B04F}
+      .devoBloco{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+      .devoBloco b{display:block;margin-bottom:4px;font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E0B04F}
+      .devoBloco p{margin:0;font-size:14px;line-height:1.55}
+      .devoPerg p{font-style:italic;color:#F3E2CC}
+      .devoOra p{font-family:var(--serif);color:#F0E4D4}
       .hojeHeroBtn{align-self:flex-start;height:34px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#17130F;font-family:var(--ui);font-size:13px;font-weight:600;cursor:pointer}
       .hojeDevoNav{display:none;gap:8px;flex-wrap:wrap;align-items:center}
       .hojeHero.aberto .hojeDevoNav{display:flex}
@@ -2335,6 +2351,7 @@
             <div style="display:flex;flex-direction:column;gap:10px">
               <p class="hojeFrase" id="hojeFrase"></p>
               <p class="hojePergunta" id="hojePergunta"></p>
+              <div class="hojeEstudo devoEstudo" id="hojeEstudo" hidden></div>
               <div class="hojeHeroAcoes">
                 <button type="button" class="hojeHeroBtn" id="hojeHeroBtn">Ler devocional</button>
                 <button type="button" class="hojeHeroBtn hojeMomentoBtn" id="hojeMomentoBtn">Momento do dia</button>
@@ -3184,6 +3201,23 @@ function updateLateUI(state){
     }
   }
 
+  // ── Monta o estudo do devocional (formato novo: tema + versículo-chave +
+  // estudo + aplicação + pergunta + oração). Capítulo que ainda está no
+  // formato antigo (só texto + pergunta) não passa por aqui. ──
+  function devoEstudoHtml(devo, opts){
+    const o = opts || {};
+    const v = devo.versiculo;
+    let h = "";
+    if (devo.tema) h += `<h4 class="devoTema">${escapeHtml(devo.tema)}</h4>`;
+    if (v && v.texto) h += `<blockquote class="devoVers">“${escapeHtml(v.texto)}”<cite>${escapeHtml(v.ref || "")}</cite></blockquote>`;
+    h += (devo.estudo || []).map(t => `<p>${escapeHtml(t)}</p>`).join("");
+    if (devo.aplicacao) h += `<div class="devoBloco"><b>Para hoje</b><p>${escapeHtml(devo.aplicacao)}</p></div>`;
+    if (!o.semPergunta && devo.pergunta) h += `<div class="devoBloco devoPerg"><b>Pergunta</b><p>${escapeHtml(devo.pergunta)}</p></div>`;
+    if (!o.semOracao && devo.oracao) h += `<div class="devoBloco devoOra"><b>Oração</b><p>${escapeHtml(devo.oracao)}</p></div>`;
+    return h;
+  }
+  const temEstudo = (devo) => !!(devo && devo.estudo && devo.estudo.length);
+
   // ── Renderiza o devocional da 1ª leitura do dia. Se ainda não
   // existe devocional escrito pra esse capítulo, mostra um aviso
   // gentil em vez de esconder o card ou quebrar. ──
@@ -3583,6 +3617,17 @@ function updateLateUI(state){
       const frase = document.getElementById("hojeFrase");
       const perg = document.getElementById("hojePergunta");
       const btn = document.getElementById("hojeHeroBtn");
+      const estudoEl = document.getElementById("hojeEstudo");
+      hero.classList.toggle("comEstudo", aberto && temEstudo(devo));
+      document.getElementById("hojeM")?.classList.toggle("devoAberto", aberto);
+      if (aberto && temEstudo(devo)){
+        estudoEl.innerHTML = devoEstudoHtml(devo);
+        estudoEl.hidden = false;
+        estudoEl.scrollTop = 0;
+      } else {
+        estudoEl.hidden = true;
+        estudoEl.innerHTML = "";
+      }
       if (devo){
         const m = devo.texto.match(/^.*?[.!?](\s|$)/);
         frase.textContent = aberto ? devo.texto : (m ? m[0].trim() : devo.texto);
@@ -4981,8 +5026,11 @@ b.addEventListener("click", ()=>{
       });
     }
     else if (cartao.id === "devocional"){
-      corpo.innerHTML = `<div class="moRef">Devocional · ${escapeHtml(`${d.primeira.book} ${d.primeira.chapter}`)}</div>
-        <div class="moRolar moTexto">${moParagrafos(d.devo.texto)}</div>`;
+      // a pergunta e a oração têm cartões próprios no Momento, então saem daqui
+      const miolo = temEstudo(d.devo)
+        ? `<div class="moRolar devoEstudo">${devoEstudoHtml(d.devo, { semPergunta: true, semOracao: true })}</div>`
+        : `<div class="moRolar moTexto">${moParagrafos(d.devo.texto)}</div>`;
+      corpo.innerHTML = `<div class="moRef">Devocional · ${escapeHtml(`${d.primeira.book} ${d.primeira.chapter}`)}</div>${miolo}`;
     }
     else if (cartao.id === "leitura"){
       const lidos = capsLidos(d.st, d.key);

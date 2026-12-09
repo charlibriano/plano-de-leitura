@@ -4104,116 +4104,452 @@
       pergunta: "Tenho crido que Deus restaura e devolve missão, mesmo depois de eu falhar feio?"
     },
     "Atos 1": {
+      tema: "Até os confins",
       texto: "Antes de subir aos céus, Jesus manda esperar a promessa do Pai e define o alcance da missão: “em Jerusalém, em toda a Judeia e Samaria, e até aos confins da terra”. Os discípulos ainda perguntam sobre restaurar o reino — e Ele redireciona do calendário para a missão.",
-      pergunta: "Tenho me preocupado com prazos de Deus em vez da tarefa que Ele já me deu?"
+      versiculo: {
+        ref: "Atos 1:8",
+        texto: "Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e vós sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até ao último lugar da terra."
+      },
+      estudo: [
+        "Quarenta dias depois da ressurreição, os discípulos fazem a pergunta que lhes parecia a mais urgente: “Senhor, tu restaurarás neste tempo o Reino a Israel?”. Queriam data e mapa político.",
+        "Jesus não responde o que perguntaram. Diz que os tempos pertencem ao Pai e entrega outra coisa: poder do Espírito e uma missão que vai de Jerusalém até o último lugar da terra. Troca o calendário pela tarefa.",
+        "O livro inteiro é o cumprimento desse versículo: Jerusalém nos primeiros capítulos, depois Judeia e Samaria, e por fim os confins. E enquanto eles ficam olhando para o céu, dois homens perguntam por que estão parados ali. A espera cristã tem endereço e trabalho."
+      ],
+      aplicacao: "Entre esperar e obedecer, a Escritura manda obedecer. Você provavelmente não vai receber a data; já recebeu a tarefa e a companhia do Espírito para cumpri-la.",
+      pergunta: "Tenho me preocupado com prazos de Deus em vez da tarefa que Ele já me deu?",
+      oracao: "Senhor, tira meus olhos do que não me cabe saber e põe meus pés no que já me mandaste fazer."
     },
     "Atos 2": {
+      tema: "As quatro marcas",
       texto: "No Pentecostes, o Espírito desce e cada um ouve na própria língua. Pedro — o mesmo que negara — prega e três mil se convertem. A igreja nasce perseverando na doutrina, na comunhão, no partir do pão e nas orações.",
-      pergunta: "Minha vida cristã tem as quatro marcas da primeira igreja, ou só algumas delas?"
+      versiculo: {
+        ref: "Atos 2:42",
+        texto: "E eles perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão, e nas orações."
+      },
+      estudo: [
+        "Pentecostes: vento, fogo, e cada pessoa ouvindo na própria língua. O sinal não é confusão — é o contrário de Babel, o evangelho alcançando cada um onde ele nasceu. Lucas lista os povos presentes, de partos a árabes: um mapa do mundo conhecido ouvindo a mesma mensagem em casa.",
+        "Pedro, o mesmo que negara Jesus três vezes, se levanta e prega Joel e Davi. Três mil creem. Repare no conteúdo: ele não fala da experiência que acabaram de ter, fala de Jesus crucificado e ressuscitado.",
+        "E o capítulo não termina na emoção do dia. Termina numa rotina: doutrina dos apóstolos, comunhão, partir do pão, orações. O Espírito que veio como fogo produziu, no dia seguinte, perseverança."
+      ],
+      aplicacao: "Vale olhar quais das quatro você tem e qual ficou pelo caminho. Fé que dura não se mede pelo dia do fogo, e sim pelo que continua no dia seguinte.",
+      pergunta: "Minha vida cristã tem as quatro marcas da primeira igreja, ou só algumas delas?",
+      oracao: "Senhor, dá-me perseverança no comum: na tua Palavra, no teu povo, à mesa e na oração."
     },
     "Atos 3": {
+      tema: "O que eu tenho",
       texto: "Diante do coxo à porta do templo, Pedro diz: “não tenho prata nem ouro, mas o que tenho isso te dou”. Ele não tinha o que o homem pedia, e tinha o que ele realmente precisava.",
-      pergunta: "Tenho oferecido o que realmente possuo, em vez de lamentar o que não tenho?"
+      versiculo: {
+        ref: "Atos 3:6",
+        texto: "Prata e ouro eu não tenho; mas o que eu tenho, isso eu te dou: no nome de Jesus Cristo, o nazareno, levanta-te, e anda!"
+      },
+      estudo: [
+        "O homem estava ali todos os dias, à porta mais bonita do templo, pedindo moedas a quem entrava. Já fazia parte da paisagem; ninguém esperava nada dele.",
+        "Pedro não tinha o que ele pedia, e diz isso sem rodeios: prata e ouro não tenho. Mas não para na falta — “o que eu tenho, isso eu te dou”. E o que ele tinha era o nome de Jesus.",
+        "Quando o povo corre maravilhado, Pedro corta o assunto na hora: por que olhais para nós, como se por nosso próprio poder? O milagre não virou vitrine dele; virou pregação sobre quem ressuscitou. E a cura não encerra a história: a pregação que veio depois levaria Pedro e João à prisão no capítulo seguinte."
+      ],
+      aplicacao: "Quase sempre falta o que o outro pediu. Mas raramente falta tudo: tempo, presença, oração, a palavra certa. Dar o que se tem já é mais do que lamentar o que não se tem.",
+      pergunta: "Tenho oferecido o que realmente possuo, em vez de lamentar o que não tenho?",
+      oracao: "Senhor, não me deixes esperar ter mais para então servir. Usa o que já puseste na minha mão."
     },
     "Atos 4": {
+      tema: "Não podemos calar",
       texto: "Presos e ameaçados, Pedro e João respondem: “julgai se é justo diante de Deus ouvir-vos antes a vós do que a Deus”. E a igreja ora — não por proteção, mas por ousadia para continuar falando.",
-      pergunta: "Minhas orações pedem alívio, ou coragem para continuar?"
+      versiculo: {
+        ref: "Atos 4:20",
+        texto: "Porque nós não podemos deixar de falar daquilo que temos visto e ouvido."
+      },
+      estudo: [
+        "Pedro e João passam a noite presos por causa de um homem curado. No dia seguinte, diante do mesmo conselho que condenou Jesus, a ordem é simples: parem de falar nesse nome. Mesmo com os dois detidos, o número dos que creram naquele dia chegou a cerca de cinco mil.",
+        "A resposta não é bravata: “julgai se é justo diante de Deus ouvir a vós mais do que a Deus; porque nós não podemos deixar de falar daquilo que temos visto e ouvido”. Menos uma decisão, mais uma impossibilidade.",
+        "Soltos, voltam para os seus e a igreja ora. Repare no pedido: não é proteção, nem que as ameaças parem. É ousadia para continuar falando. Deus responde tremendo o lugar onde estavam."
+      ],
+      aplicacao: "Quando a pressão vem, o primeiro pedido que sobe é por alívio. O da igreja de Atos foi outro, e vale comparar com o que você tem pedido nas suas orações.",
+      pergunta: "Minhas orações pedem alívio, ou coragem para continuar?",
+      oracao: "Senhor, se o medo não for tirado, dá-me coragem dentro dele, e que eu não me cale sobre o que vi."
     },
     "Atos 5": {
+      tema: "Sem fingimento",
       texto: "Ananias e Safira mentem sobre a oferta e morrem — o pecado não foi dar menos, foi fingir que davam tudo. E os apóstolos, açoitados, saem “alegres por terem sido julgados dignos de padecer afronta por aquele nome”.",
-      pergunta: "Tenho aparentado uma entrega maior do que a real?"
+      versiculo: {
+        ref: "Atos 5:4",
+        texto: "Por que decidiste isto em teu coração? Não mentiste aos seres humanos, mas sim a Deus."
+      },
+      estudo: [
+        "Ananias e Safira vendem uma propriedade, entregam parte e dizem que é tudo. Pedro deixa claro onde está o pecado: a terra era deles, o dinheiro era deles, ninguém os obrigou a nada. O problema não foi dar menos — foi mentir sobre quanto deram.",
+        "“Não mentiste aos seres humanos, mas sim a Deus.” A igreja vivia um tempo de generosidade real; Barnabé acabara de vender um campo. A tentação que nasce aí é a de parecer igual sem ser.",
+        "No fim do capítulo, os apóstolos são açoitados e saem alegres por terem sido considerados dignos de passar vergonha por aquele nome. É o avesso do fingimento: não aparentam mais do que são, e não escondem o que custa."
+      ],
+      aplicacao: "Deus não cobra que você seja o mais generoso da sala. Cobra que o que você mostra seja o que você é.",
+      pergunta: "Tenho aparentado uma entrega maior do que a real?",
+      oracao: "Senhor, livra-me da vontade de parecer melhor do que sou. Prefiro ser pouco e verdadeiro diante de ti."
     },
     "Atos 6": {
+      tema: "Sem largar o essencial",
       texto: "Diante de uma reclamação legítima sobre viúvas negligenciadas, os apóstolos não ignoram nem abandonam a pregação — criam uma estrutura nova e escolhem sete homens cheios do Espírito para servir às mesas.",
-      pergunta: "Tenho resolvido conflitos com estrutura e sabedoria, ou apenas com boa intenção?"
+      versiculo: {
+        ref: "Atos 6:4",
+        texto: "Nós, porém, perseveraremos na oração e no serviço da palavra."
+      },
+      estudo: [
+        "A reclamação era justa: as viúvas de língua grega estavam sendo deixadas de lado na distribuição diária. O crescimento rápido criou um problema real, e a igreja não fingiu que ele não existia.",
+        "Os doze também não resolveram abandonando o que lhes cabia. Disseram que não era bom deixar a palavra de Deus para servir às mesas — e criaram uma estrutura nova, com sete homens de boa reputação, cheios do Espírito e de sabedoria.",
+        "Servir às mesas não era função menor: exigia o mesmo Espírito. E o resultado aparece logo depois — a palavra de Deus crescia e o número de discípulos se multiplicava. Organizar bem foi parte de pregar bem."
+      ],
+      aplicacao: "Boa vontade sozinha não alimenta viúva nenhuma. Às vezes o passo espiritual é montar um processo e entregá-lo a gente de confiança.",
+      pergunta: "Tenho resolvido conflitos com estrutura e sabedoria, ou apenas com boa intenção?",
+      oracao: "Senhor, dá-me discernimento para saber o que é meu para fazer e humildade para repartir o resto."
     },
     "Atos 7": {
+      tema: "Perdoar enquanto dói",
       texto: "Estêvão reconta toda a história de Israel e é apedrejado. Enquanto morre, ora pelos que o matam — e um jovem chamado Saulo guarda as capas dos executores, testemunhando tudo.",
-      pergunta: "Consigo orar por quem me faz mal, como Estêvão fez?"
+      versiculo: {
+        ref: "Atos 7:60",
+        texto: "E pondo-se de joelhos, clamou com alta voz: Senhor, não os culpes por este pecado."
+      },
+      estudo: [
+        "Estêvão responde à acusação recontando a história inteira de Israel: Abraão, José, Moisés, o deserto, o templo. O argumento é que Deus nunca esteve preso a um lugar, e que o povo repetidamente rejeitou quem Ele enviou.",
+        "Quando termina, não recua. Eles tapam os ouvidos e o arrastam para fora da cidade. Antes de morrer, ele vê os céus abertos e Jesus de pé à direita de Deus — de pé, como quem se levanta para receber os seus.",
+        "Suas duas últimas frases são orações: “Senhor Jesus, recebe o meu espírito” e, de joelhos, “Senhor, não os culpes por este pecado”. São quase as palavras de Jesus na cruz. E, junto às capas de quem atirava as pedras, está um jovem chamado Saulo."
+      ],
+      aplicacao: "Perdoar depois que passou já é difícil; Estêvão perdoou enquanto acontecia. E aquela oração não se perdeu: um dos que assistiam se tornaria Paulo.",
+      pergunta: "Consigo orar por quem me faz mal, como Estêvão fez?",
+      oracao: "Senhor, quando eu for ferido, guarda meu coração de revidar. Ensina-me a orar por quem me machuca."
     },
     "Atos 8": {
+      tema: "Um homem só",
       texto: "A perseguição espalha os cristãos, e o evangelho se espalha junto. Filipe é enviado a um caminho deserto para encontrar um único etíope lendo Isaías 53 — e explicar a quem aquele texto se referia.",
-      pergunta: "Tenho ido onde Deus manda, mesmo quando parece pouco estratégico?"
+      versiculo: {
+        ref: "Atos 8:35",
+        texto: "E Filipe, abrindo sua boca, e começando desta escritura, anunciou-lhe o Evangelho de Jesus."
+      },
+      estudo: [
+        "A perseguição espalha a igreja, e o evangelho vai junto: em Samaria há multidões ouvindo e grande alegria na cidade. No meio disso, um anjo manda Filipe deixar tudo aquilo e ir para um caminho deserto.",
+        "Lá há um homem só: um alto funcionário etíope, lendo Isaías em voz alta sem entender. “Como eu poderia, se alguém não me ensinar?” Filipe começa naquele mesmo texto e anuncia Jesus. Ele explica o texto, e o homem pede para ser batizado na primeira água que aparece no caminho.",
+        "Deus tirou o pregador de onde havia muita gente para alcançar uma pessoa — e essa pessoa levaria o evangelho para outro continente. A conta de Deus não é a nossa."
+      ],
+      aplicacao: "Nem toda obediência parece eficiente. Às vezes o chamado é sair de onde há muita gente para ir falar com uma só.",
+      pergunta: "Tenho ido onde Deus manda, mesmo quando parece pouco estratégico?",
+      oracao: "Senhor, dá-me disposição para o caminho deserto, quando for para lá que tu me mandares."
     },
     "Atos 9": {
+      tema: "Caso perdido",
       texto: "A caminho de Damasco para prender cristãos, Saulo é derrubado por uma luz e ouve: “por que me persegues?”. Ananias hesita em recebê-lo, mas obedece — e o maior perseguidor vira o maior missionário.",
-      pergunta: "Já limitei o que Deus pode fazer com alguém que considero caso perdido?"
+      versiculo: {
+        ref: "Atos 9:15",
+        texto: "Vai, porque este me é um vaso escolhido para levar meu nome diante dos gentios, e dos reis, e dos filhos de Israel."
+      },
+      estudo: [
+        "Saulo vai a Damasco com cartas para prender cristãos. A luz o derruba e a voz pergunta: “Saulo, Saulo, por que me persegues?”. Não “por que persegues os meus”, mas “me persegues”. Tocar na igreja é tocar em Cristo.",
+        "Ananias hesita, e com razão: ele sabia o que aquele homem fazia. A resposta do Senhor não nega o passado, anuncia o futuro — “este me é um vaso escolhido para levar meu nome diante dos gentios, e dos reis”.",
+        "E já vem junto o preço: “eu mostrarei a ele o quanto ele deve sofrer por causa do meu nome”. O perseguidor passaria a perseguido. Poucos dias depois, ele prega na mesma cidade aonde fora para prender."
+      ],
+      aplicacao: "Todos nós temos uma lista de pessoas que julgamos sem salvação possível. Ananias tinha a dele, e o nome estava no topo.",
+      pergunta: "Já limitei o que Deus pode fazer com alguém que considero caso perdido?",
+      oracao: "Senhor, não me deixes decidir por ti quem ainda pode mudar. Quebra a minha lista de casos perdidos."
     },
     "Atos 10": {
+      tema: "Deus não escolhe cara",
       texto: "Deus prepara Pedro com uma visão e Cornélio com um anjo, para que se encontrem. Pedro conclui: “agora reconheço com verdade que Deus não faz acepção de pessoas”. O evangelho atravessa a barreira mais rígida daquela cultura.",
-      pergunta: "Que barreira cultural ou social eu ainda preciso deixar Deus derrubar em mim?"
+      versiculo: {
+        ref: "Atos 10:34-35",
+        texto: "Reconheço que é verdade que Deus não faz acepção de pessoas. Mas sim, em toda nação, aquele que o teme, e pratica a justiça, este lhe é agradável."
+      },
+      estudo: [
+        "São duas preparações ao mesmo tempo: um anjo fala com Cornélio, centurião romano, e uma visão incomoda Pedro três vezes com animais que a Lei chamava de impuros. Deus estava mexendo numa fronteira que parecia intocável.",
+        "Pedro entra na casa de um gentio — coisa que um judeu piedoso não fazia — e resume o que aprendeu: “Reconheço que é verdade que Deus não faz acepção de pessoas”. Ele não chegou ali convencido; foi convencido no caminho.",
+        "Enquanto ainda fala, o Espírito desce sobre aquela casa, e os que vieram com ele ficam atônitos. A prova não foi um argumento: foi Deus fazendo com aquela gente o mesmo que fizera no Pentecostes."
+      ],
+      aplicacao: "A barreira raramente se chama preconceito quando é nossa; costuma se chamar costume, cuidado, bom senso. Vale perguntar qual é a sua.",
+      pergunta: "Que barreira cultural ou social eu ainda preciso deixar Deus derrubar em mim?",
+      oracao: "Senhor, mostra-me as portas que eu não atravesso por preconceito disfarçado de princípio."
     },
     "Atos 11": {
+      tema: "Quem era eu",
       texto: "Criticado por comer com gentios, Pedro explica passo a passo o que Deus fez e conclui: “quem era eu, para que pudesse resistir a Deus?”. E em Antioquia, os discípulos são chamados cristãos pela primeira vez.",
-      pergunta: "Tenho resistido a algo que Deus está claramente fazendo de um jeito diferente do meu?"
+      versiculo: {
+        ref: "Atos 11:17",
+        texto: "Se Deus deu a eles igual dom, assim como também a nós, que temos crido no Senhor Jesus Cristo; quem era eu, pois, para que pudesse proibir a Deus?"
+      },
+      estudo: [
+        "Pedro volta a Jerusalém e é cobrado: entrou na casa de incircuncisos e comeu com eles. A crítica não vem de fora, vem dos irmãos. Era a primeira vez que a igreja precisava decidir o que fazer com gente que não vinha do mesmo mundo que ela.",
+        "Ele não discute doutrina nem apela para a autoridade de apóstolo. Conta o que aconteceu, na ordem em que aconteceu, e termina com uma pergunta: se Deus deu a eles o mesmo dom, “quem era eu, pois, para que pudesse proibir a Deus?”.",
+        "Os críticos se calam e glorificam a Deus. E o capítulo segue para Antioquia, onde gente comum, sem nome registrado, pregou a gregos — e foi ali que os discípulos passaram a ser chamados cristãos."
+      ],
+      aplicacao: "Resistir a Deus quase nunca parece rebeldia. Em geral parece zelo. O sinal de alerta é quando o nosso critério vira critério para Deus.",
+      pergunta: "Tenho resistido a algo que Deus está claramente fazendo de um jeito diferente do meu?",
+      oracao: "Senhor, se estiveres fazendo algo fora do meu jeito, dá-me olhos para ver e humildade para não atrapalhar."
     },
     "Atos 12": {
+      tema: "Além do que pediram",
       texto: "A igreja ora por Pedro na prisão, um anjo o liberta, e quando ele bate à porta, ninguém acredita — a moça que o reconhece é chamada de louca. Deus responde além do que a fé dos que oravam esperava.",
-      pergunta: "Já orei por algo e fiquei surpreso quando Deus atendeu?"
+      versiculo: {
+        ref: "Atos 12:5",
+        texto: "Então Pedro era mantido na prisão; mas a igreja fazia fervorosa oração a Deus por ele."
+      },
+      estudo: [
+        "Tiago, irmão de João, é morto à espada. Pedro é preso, vigiado por quatro grupos de soldados, para ser julgado depois da Páscoa. “Mas a igreja fazia fervorosa oração a Deus por ele.” A igreja não tinha poder nenhum para enfrentar Herodes. Tinha oração, e foi o que fez.",
+        "Na véspera do julgamento, Pedro dorme entre dois soldados — o anjo precisa cutucá-lo para acordar. As correntes caem, as portas se abrem, e ele atravessa a cidade achando que está vendo uma visão.",
+        "Então bate à porta da casa onde oravam por ele. A moça reconhece a voz e, de alegria, nem abre. E os que oravam dizem que ela está delirando. Deus atendeu além do que a fé deles comportava."
+      ],
+      aplicacao: "Vale notar que Tiago morreu e Pedro foi solto, e o texto não explica por quê. Orar não é controlar o desfecho; é entregar a quem decide com mais sabedoria que a nossa.",
+      pergunta: "Já orei por algo e fiquei surpreso quando Deus atendeu?",
+      oracao: "Senhor, ensina-me a orar sem exigir o roteiro, confiando em ti tanto no que se abre quanto no que não se abre."
     },
     "Atos 13": {
+      tema: "Enviados, não avulsos",
       texto: "Enquanto a igreja jejuava e ministrava ao Senhor, o Espírito separa Barnabé e Saulo. Começa a primeira viagem missionária — enviados por Deus, confirmados pela comunidade, não por iniciativa isolada.",
-      pergunta: "Tenho buscado confirmação da comunidade para os passos que sinto que Deus pede?"
+      versiculo: {
+        ref: "Atos 13:2",
+        texto: "E tendo eles prestado serviço ao Senhor, e jejuado, o Espírito Santo disse: Separai-me a Barnabé e a Saulo, para a obra para a qual eu os tenho chamado."
+      },
+      estudo: [
+        "Em Antioquia há profetas e mestres de origens bem diferentes: um africano, um cipriota, um criado junto com Herodes. Enquanto serviam ao Senhor e jejuavam, o Espírito fala: separai-me Barnabé e Saulo. Antioquia não era Jerusalém: era igreja de periferia, e foi dela que saiu o primeiro envio missionário.",
+        "O chamado é dado diante do grupo, não só aos dois. Eles jejuam, oram, impõem as mãos e os enviam. Começa ali a primeira viagem missionária — com envio, não por iniciativa solitária.",
+        "Na sinagoga de Antioquia da Pisídia, Paulo percorre a história de Israel até Jesus e anuncia perdão em seu nome. Quando a oposição endurece, ele se volta para os gentios, e a palavra segue se espalhando."
+      ],
+      aplicacao: "Direção que vem de Deus costuma ser confirmada por quem caminha com você. Quando ninguém ao redor enxerga o que você diz que Deus falou, é hora de esperar mais um pouco.",
+      pergunta: "Tenho buscado confirmação da comunidade para os passos que sinto que Deus pede?",
+      oracao: "Senhor, fala comigo também pela tua igreja, e guarda-me de confundir vontade própria com chamado."
     },
     "Atos 14": {
+      tema: "Por muitas aflições",
       texto: "Em Listra, a multidão quer adorá-los como deuses; pouco depois, apedrejam Paulo e o deixam por morto. Ele se levanta e volta à cidade. E ensina: “é necessário que entremos no reino de Deus por muitas tribulações”.",
-      pergunta: "Tenho esperado uma vida de fé sem tribulação, contrariando o que os apóstolos ensinaram?"
+      versiculo: {
+        ref: "Atos 14:22",
+        texto: "Confirmando os ânimos dos discípulos, e exortando-os para que permanecessem na fé, e que nos é necessário entrar no Reino de Deus por meio de muitas aflições."
+      },
+      estudo: [
+        "Em Listra, Paulo cura um aleijado de nascença e a multidão decide que eles são deuses: querem oferecer bois em sacrifício. Os apóstolos rasgam as roupas e gritam que são homens como eles.",
+        "Pouco depois, a mesma multidão apedreja Paulo e o arrasta para fora da cidade, achando que estava morto. Ele se levanta e entra na cidade de novo. No dia seguinte, parte para continuar pregando.",
+        "E, ao revisitar as igrejas que tinham plantado, o que ensinam não é vida fácil: “nos é necessário entrar no Reino de Deus por meio de muitas aflições”. Dito por quem acabara de ser apedrejado. E, no caminho de volta, ainda escolhem presbíteros em cada igreja e os entregam ao Senhor — organizando o que nasceu no meio da perseguição."
+      ],
+      aplicacao: "A multidão que aplaude hoje pode apedrejar amanhã. Quem firma a fé na aprovação dos outros vive oscilando; quem a firma em Cristo levanta e volta.",
+      pergunta: "Tenho esperado uma vida de fé sem tribulação, contrariando o que os apóstolos ensinaram?",
+      oracao: "Senhor, não me deixes medir a tua aprovação pela reação das pessoas. Firma-me quando elogiam e quando atacam."
     },
     "Atos 15": {
+      tema: "A mesma graça",
       texto: "No concílio de Jerusalém, a igreja decide que os gentios não precisam se tornar judeus para serem salvos — “pela graça do Senhor Jesus Cristo cremos que seremos salvos, como eles também”. Conflito resolvido com Escritura, testemunho e diálogo.",
-      pergunta: "Tenho exigido de outros marcas culturais que Deus não exige?"
+      versiculo: {
+        ref: "Atos 15:11",
+        texto: "Mas cremos que, pela graça do Senhor Jesus Cristo, nós somos salvos, assim como também eles."
+      },
+      estudo: [
+        "A questão era séria: para ser salvo, o gentio precisava primeiro virar judeu? Alguns diziam que sim. A igreja não varreu o conflito para debaixo do tapete nem o resolveu no grito.",
+        "Houve debate, testemunho do que Deus fizera entre os gentios e Escritura — Tiago cita Amós. Pedro resume a questão: por que pôr sobre o pescoço deles um jugo que nem nossos pais conseguiram carregar?",
+        "E vem a frase que inverte a expectativa: “cremos que, pela graça do Senhor Jesus Cristo, nós somos salvos, assim como também eles”. Não é uma salvação para o judeu e outra para o gentio. É a mesma graça para os dois. A carta que enviam pede pouco e começa dizendo que pareceu bem ao Espírito Santo, e a eles, não impor peso maior."
+      ],
+      aplicacao: "É fácil exigir dos outros marcas que são nossas, não de Deus: jeito de falar, de se vestir, de orar. Aquele concílio aliviou o peso em vez de aumentá-lo.",
+      pergunta: "Tenho exigido de outros marcas culturais que Deus não exige?",
+      oracao: "Senhor, guarda-me de pôr sobre os outros pesos que tu não puseste."
     },
     "Atos 16": {
+      tema: "Cantar à meia-noite",
       texto: "Impedidos de ir a alguns lugares, são chamados à Macedônia. Lídia se converte, Paulo e Silas são presos — e às meia-noite cantam louvores. O terremoto abre as portas, e o carcereiro pergunta o que fazer para ser salvo.",
-      pergunta: "Consigo cantar no meio da minha “meia-noite”, antes de qualquer solução?"
+      versiculo: {
+        ref: "Atos 16:25",
+        texto: "E perto da meia-noite, Paulo e Silas estavam orando, e cantando hinos a Deus; e os outros presos os escutavam."
+      },
+      estudo: [
+        "O capítulo começa com portas fechadas: o Espírito os impede de pregar na Ásia e na Bitínia. A direção de Deus às vezes chega na forma de um caminho que não abre. Depois vem o chamado para a Macedônia.",
+        "Lídia se converte à beira do rio. Em seguida, por libertar uma escrava usada para adivinhação, Paulo e Silas acabam com as costas abertas e os pés no tronco — tudo porque alguém perdeu dinheiro.",
+        "E é aí, perto da meia-noite, que eles oram e cantam hinos, e os outros presos escutam. O terremoto vem depois do louvor, não antes. E o carcereiro, que ia se matar, termina perguntando o que fazer para ser salvo."
+      ],
+      aplicacao: "Louvar depois da solução é fácil. O que converteu aquela prisão foi o canto antes de qualquer sinal de saída.",
+      pergunta: "Consigo cantar no meio da minha “meia-noite”, antes de qualquer solução?",
+      oracao: "Senhor, ensina-me a te louvar na meia-noite, antes de ver qualquer porta se abrir."
     },
     "Atos 17": {
+      tema: "Ele não está longe",
       texto: "Em Atenas, Paulo observa a cidade, cita poetas gregos e parte do altar “ao Deus desconhecido” para anunciar o Deus vivo. Contextualiza sem diluir — alguns zombam, outros creem.",
-      pergunta: "Tenho sabido falar de Deus na linguagem de quem me ouve, sem mudar a mensagem?"
+      versiculo: {
+        ref: "Atos 17:27",
+        texto: "Para que buscassem ao Senhor, se talvez pudessem apalpá-lo e encontrá-lo, apesar dele não estar longe de cada um de nós."
+      },
+      estudo: [
+        "Em Tessalônica pregam e são expulsos. Em Bereia encontram gente que recebe a palavra de boa vontade e examina as Escrituras todos os dias para ver se era mesmo assim — elogio raro no livro. Lucas os elogia não por crerem depressa, e sim por conferirem.",
+        "Em Atenas, Paulo se incomoda com a cidade cheia de ídolos, mas não começa atacando. Parte de um altar que eles mesmos ergueram “ao Deus desconhecido” e chega a citar poetas gregos.",
+        "O conteúdo, porém, não é diluído: Deus fez o mundo, não habita em templos feitos por mãos, ordena que todos se arrependam e marcou um dia de juízo pelo Homem que ressuscitou. Ao ouvirem de ressurreição, uns zombam e outros creem."
+      ],
+      aplicacao: "Falar a língua de quem ouve não é tirar o que incomoda. Paulo mudou o ponto de partida, não a mensagem.",
+      pergunta: "Tenho sabido falar de Deus na linguagem de quem me ouve, sem mudar a mensagem?",
+      oracao: "Senhor, dá-me palavras que alcancem quem me ouve, sem que eu tire nada do que tu disseste."
     },
     "Atos 18": {
+      tema: "Tenho muito povo",
       texto: "Em Corinto, Paulo trabalha fazendo tendas com Áquila e Priscila, e Deus lhe diz numa visão: “não temas... porque tenho muito povo nesta cidade”. Encorajamento antes do resultado aparecer.",
-      pergunta: "Tenho persistido onde Deus me colocou, mesmo antes de ver fruto?"
+      versiculo: {
+        ref: "Atos 18:10",
+        texto: "Porque eu estou contigo, e ninguém porá mão em ti para te fazer mal, porque eu tenho muito povo nesta cidade."
+      },
+      estudo: [
+        "Paulo chega a Corinto depois do pouco resultado de Atenas, trabalha fazendo tendas com Áquila e Priscila e prega aos sábados. Quando a oposição aperta, sacode as roupas e se volta para os gentios.",
+        "Numa noite, o Senhor lhe diz em visão: não temas, fala e não te cales, porque eu estou contigo e “eu tenho muito povo nesta cidade”. Repare no tempo do verbo: tenho — antes de existirem.",
+        "Ele fica um ano e meio ali. E o mesmo capítulo termina com Áquila e Priscila ensinando com mais exatidão o caminho de Deus a Apolo, pregador eloquente. Gente comum formando quem fala bem. Áquila e Priscila faziam tendas, como ele; a casa dos dois virou escola."
+      ],
+      aplicacao: "Persistir sem ver fruto é das coisas mais difíceis. A promessa não foi de resultado rápido, foi de presença: eu estou contigo.",
+      pergunta: "Tenho persistido onde Deus me colocou, mesmo antes de ver fruto?",
+      oracao: "Senhor, sustenta-me onde me puseste, mesmo antes de eu ver qualquer fruto."
     },
     "Atos 19": {
+      tema: "O que precisa queimar",
       texto: "Em Éfeso, muitos que praticavam magia queimam publicamente seus livros caríssimos. E os ourives se revoltam porque o evangelho ameaçava o lucro deles com a idolatria — conversão que mexe no bolso da cidade.",
-      pergunta: "Existe algo que eu precisaria “queimar” para seguir Jesus de verdade?"
+      versiculo: {
+        ref: "Atos 19:19",
+        texto: "Também muitos dos que praticavam ocultismo trouxeram seus livros, e os queimaram na presença de todos; e calcularam o preço deles, e acharam que custavam cinquenta mil moedas de prata."
+      },
+      estudo: [
+        "Éfeso era centro de magia e do templo de Diana. O evangelho avança por dois anos a ponto de a palavra ser ouvida em toda a província. Lucas conta que até lenços que haviam tocado Paulo eram levados aos doentes — e que exorcistas ambulantes tentaram usar o nome de Jesus como fórmula, e se deram mal.",
+        "A conversão aparece numa fogueira: quem praticava ocultismo traz os livros e os queima em público. Lucas faz questão de registrar o preço — cinquenta mil moedas de prata. Não foi gesto barato.",
+        "E então a cidade se revolta, não por teologia, mas por dinheiro: os ourives viam o comércio de imagens ameaçado. Quando a fé muda o que as pessoas compram, ela incomoda de verdade."
+      ],
+      aplicacao: "Arrependimento que não toca em nada concreto é só opinião nova. Aqueles homens queimaram justamente o que lhes dava sustento.",
+      pergunta: "Existe algo que eu precisaria “queimar” para seguir Jesus de verdade?",
+      oracao: "Senhor, mostra-me o que eu ainda guardo e precisa ir embora, mesmo que custe caro."
     },
     "Atos 20": {
+      tema: "Terminar a corrida",
       texto: "Despedindo-se dos presbíteros de Éfeso, Paulo diz que não considera sua vida preciosa para si mesmo, e cita Jesus: “mais bem-aventurada coisa é dar do que receber”. Uma despedida com choro e oração na praia.",
-      pergunta: "Tenho vivido mais para dar ou para receber?"
+      versiculo: {
+        ref: "Atos 20:24",
+        texto: "nem tenho minha vida por preciosa, para que com alegria eu cumpra minha carreira, e o trabalho que recebi do Senhor Jesus."
+      },
+      estudo: [
+        "Paulo está voltando a Jerusalém sabendo o que o espera: o Espírito lhe avisa em cada cidade que prisões e aflições o aguardam. Em Mileto ele chama os presbíteros de Éfeso — gente que ele ensinou durante três anos — para uma despedida que ele sabe ser a última.",
+        "Repare no que ele diz de si mesmo. Não lista conquistas; lista o que entregou. Serviu com humildade e lágrimas, não escondeu nada do que era proveitoso, não cobiçou prata nem ouro de ninguém. E fecha citando uma palavra de Jesus que nenhum Evangelho registra: “Mais bem-aventurado é dar do que receber”.",
+        "Paulo não está dizendo que a vida não vale nada. Está dizendo que ela vale menos do que o trabalho que recebeu do Senhor. A medida não é quanto tempo ele vai viver, e sim se termina a carreira — e termina com alegria. E a força para isso não é dele: ele entrega aqueles homens “a Deus e à palavra de sua graça” e lembra que a igreja foi comprada por sangue. Quem dá, dá porque antes recebeu."
+      ],
+      aplicacao: "Dar aqui não é só dinheiro. É tempo, presença, a verdade dita com cuidado mesmo quando custa. E o texto não finge que sai barato: a cena termina com todos de joelhos, chorando na praia.",
+      pergunta: "O que eu recebi de Deus que ainda estou segurando em vez de repassar?",
+      oracao: "Senhor, o que recebi de ti não é meu para guardar. Ensina-me a terminar o que me deste para fazer, e a fazer com alegria."
     },
     "Atos 21": {
+      tema: "Faça-se a vontade",
       texto: "Avisado de que sofreria em Jerusalém, Paulo responde: “estou pronto não só a ser preso, mas ainda a morrer”. Os amigos desistem de convencê-lo dizendo: “faça-se a vontade do Senhor”.",
-      pergunta: "Consigo dizer “faça-se a vontade do Senhor” quando ela contraria o que eu queria?"
+      versiculo: {
+        ref: "Atos 21:14",
+        texto: "E como ele não deixou ser persuadido, nós nos aquietamos, dizendo: Faça-se a vontade do Senhor."
+      },
+      estudo: [
+        "Em cada parada alguém avisa Paulo, pelo Espírito, do que o espera em Jerusalém. Em Cesareia, Ágabo amarra os próprios pés e mãos com o cinto dele para mostrar o que viria.",
+        "Todos choram e pedem que ele não suba. A resposta é dura de ouvir: “o que vós estais fazendo, ao chorarem e afligirem o meu coração? Porque eu estou pronto, não somente para ser atado, mas até mesmo para morrer em Jerusalém”. Ele não ignora o aviso: entende o risco e sobe assim mesmo, porque entende também o chamado.",
+        "E então vem a frase dos amigos, que é o coração do capítulo: como não conseguiram convencê-lo, se aquietaram dizendo “faça-se a vontade do Senhor”. Eles não entenderam e concordaram; eles confiaram e entregaram."
+      ],
+      aplicacao: "Dizer essa frase é fácil quando a vontade de Deus coincide com a nossa. Aqueles amigos disseram com o amigo caminhando para a prisão.",
+      pergunta: "Consigo dizer “faça-se a vontade do Senhor” quando ela contraria o que eu queria?",
+      oracao: "Senhor, ensina-me a dizer “faça-se a tua vontade” também quando ela custa o que eu não queria perder."
     },
     "Atos 22": {
+      tema: "Contar o que vi",
       texto: "Diante da multidão hostil, Paulo conta sua própria história de conversão em hebraico. Seu argumento mais forte não é teologia elaborada — é o testemunho pessoal do que aconteceu com ele.",
-      pergunta: "Tenho sabido contar de forma simples o que Deus fez comigo?"
+      versiculo: {
+        ref: "Atos 22:15",
+        texto: "Porque tu serás testemunha dele para com todas as pessoas, daquilo que tens visto e ouvido."
+      },
+      estudo: [
+        "Preso e quase linchado, Paulo pede para falar à multidão. Começa em hebraico, e o barulho diminui. Não abre com argumento: abre com a própria história. Era a mesma escadaria onde, minutos antes, queriam matá-lo.",
+        "Conta quem era, como foi derrubado no caminho, o que a voz disse, o que Ananias lhe falou — “tu serás testemunha dele para com todas as pessoas, daquilo que tens visto e ouvido”. Testemunha fala do que viu.",
+        "A multidão o escuta até a palavra “gentios”. Aí explode. O testemunho não garantiu aceitação; garantiu clareza. E Paulo volta a usar a cidadania romana para continuar vivo e continuar falando."
+      ],
+      aplicacao: "Você não precisa ganhar debate nenhum para falar de Deus. Precisa saber contar, em palavras simples, o que ele fez com você.",
+      pergunta: "Tenho sabido contar de forma simples o que Deus fez comigo?",
+      oracao: "Senhor, dá-me simplicidade para contar o que fizeste comigo, sem enfeitar e sem me esconder."
     },
     "Atos 23": {
+      tema: "Ânimo na noite",
       texto: "Depois de um dia terrível, o Senhor aparece a Paulo à noite: “tem ânimo, Paulo”. E um sobrinho dele descobre uma conspiração e a denuncia — Deus protege por meios extraordinários e por meios comuns.",
-      pergunta: "Tenho reconhecido as proteções “comuns” que Deus coloca no meu caminho?"
+      versiculo: {
+        ref: "Atos 23:11",
+        texto: "Tem bom ânimo, Paulo! Porque assim como deste testemunho de mim em Jerusalém, assim é necessário que tu dês testemunho também em Roma."
+      },
+      estudo: [
+        "O dia tinha sido péssimo: interrogatório, uma bofetada por ordem do sumo sacerdote e um conselho que se divide a ponto de Paulo quase ser despedaçado entre fariseus e saduceus. Paulo percebe a divisão do conselho e a usa a seu favor, declarando-se fariseu julgado por causa da esperança da ressurreição.",
+        "Na noite seguinte o Senhor aparece e diz: “Tem bom ânimo, Paulo! Porque assim como deste testemunho de mim em Jerusalém, assim é necessário que tu dês testemunho também em Roma”. O consolo vem junto com uma missão que continua.",
+        "E Deus protege de dois jeitos no mesmo capítulo: por uma aparição e por um sobrinho adolescente que ouve uma conversa e avisa o comandante. O extraordinário e o banal servem ao mesmo propósito."
+      ],
+      aplicacao: "Nem toda proteção vem com luz. Muitas chegam em forma de gente certa, na hora certa, e passam despercebidas.",
+      pergunta: "Tenho reconhecido as proteções “comuns” que Deus coloca no meu caminho?",
+      oracao: "Senhor, obrigado pelas proteções que eu nem percebi. Dá-me ânimo quando o dia for pesado."
     },
     "Atos 24": {
+      tema: "Tempo oportuno",
       texto: "Preso dois anos, Paulo raciocina com Félix sobre “justiça, temperança e juízo vindouro”, e o governador se assusta, adiando a decisão para “tempo oportuno” que nunca chega.",
-      pergunta: "Existe alguma decisão espiritual que venho adiando para um “tempo oportuno”?"
+      versiculo: {
+        ref: "Atos 24:25",
+        texto: "E ele, tendo discursado sobre a justiça, o domínio próprio, e o julgamento que está por vir, Félix temeu, e respondeu: Por agora vai; e tendo outra oportunidade, eu te chamarei."
+      },
+      estudo: [
+        "Paulo fica preso dois anos em Cesareia. Félix o chama várias vezes, não por interesse espiritual: esperava receber suborno. O advogado Tértulo abre com elogios ao governador e acusações sem prova; Paulo responde ponto a ponto, lembrando que ninguém o encontrou discutindo no templo.",
+        "Numa dessas conversas, Paulo fala sobre justiça, domínio próprio e o julgamento que está por vir — exatamente os três pontos em que a vida daquele governador não se sustentava.",
+        "Félix se assusta. Mas, em vez de decidir, adia: “por agora vai; e tendo outra oportunidade, eu te chamarei”. A oportunidade voltou muitas vezes. A decisão, nunca. Dois anos depois, Félix deixa o cargo — e deixa Paulo preso, para agradar os acusadores."
+      ],
+      aplicacao: "Poucas pessoas dizem não a Deus de frente. A maioria diz “depois”. E o depois vai consumindo a vida inteira.",
+      pergunta: "Existe alguma decisão espiritual que venho adiando para um “tempo oportuno”?",
+      oracao: "Senhor, não me deixes adiar contigo o que eu já sei hoje que precisa mudar."
     },
     "Atos 25": {
+      tema: "Usar o que se tem",
       texto: "Paulo apela a César, exercendo seu direito de cidadão romano. Fé não significou passividade — ele usou os meios legais disponíveis para levar o evangelho até a capital do império.",
-      pergunta: "Tenho usado com sabedoria os recursos legítimos que estão à minha disposição?"
+      versiculo: {
+        ref: "Atos 25:11",
+        texto: "Se eu fiz algum mal, ou cometi algo digno de morte, eu não recuso morrer; mas se nada há das coisas que este me acusam, ninguém pode me entregar a eles. Eu apelo a César."
+      },
+      estudo: [
+        "Festo assume o governo e os acusadores voltam com as mesmas acusações sem prova. Quando propõem levá-lo a Jerusalém — e havia um plano para matá-lo no caminho —, Paulo recusa. Festo era novo no cargo e queria agradar os acusadores; Paulo percebe para onde aquilo ia.",
+        "Ele expõe o caso com frieza: se fiz algo digno de morte, não recuso morrer; se nada disso é verdade, ninguém pode me entregar a eles. E usa o direito que tinha como cidadão: “apelo a César”.",
+        "Estar disposto a morrer não é o mesmo que ser descuidado com a própria vida. Paulo usa a lei do império para continuar vivo e, de quebra, conseguir o que desejava havia anos: pregar em Roma."
+      ],
+      aplicacao: "Confiar em Deus e agir com prudência não se opõem. Fé não exige recusar o advogado, o médico ou o direito que você tem.",
+      pergunta: "Tenho usado com sabedoria os recursos legítimos que estão à minha disposição?",
+      oracao: "Senhor, dá-me coragem para o que exige entrega e juízo para usar bem o que puseste à minha disposição."
     },
     "Atos 26": {
+      tema: "Exceto estas cadeias",
       texto: "Diante do rei Agripa, Paulo conta de novo sua conversão e ouve a resposta: “por pouco me persuades a me fazer cristão”. E responde desejando que todos fossem como ele — “exceto estas cadeias”.",
-      pergunta: "Consigo desejar o bem espiritual até de quem me julga?"
+      versiculo: {
+        ref: "Atos 26:29",
+        texto: "Meu desejo a Deus é que, por pouco ou por muito, não somente tu, mas todos os que estão me ouvindo hoje, tais vos tornásseis assim como eu sou, a não ser por estas correntes."
+      },
+      estudo: [
+        "Diante do rei Agripa, Paulo conta pela terceira vez no livro a mesma história. Não tem nada mais forte para apresentar a um rei do que o que aconteceu com ele no caminho de Damasco.",
+        "Festo o interrompe gritando que ele está louco. Agripa escapa com uma frase elegante: “por pouco tu me convences a me tornar cristão”.",
+        "A resposta de Paulo é das mais bonitas da Bíblia: seu desejo é que todos ali se tornassem como ele — “a não ser por estas correntes”. Acorrentado, ele se considera o mais livre da sala, e deseja ao seu juiz a liberdade que tem. Logo depois, Agripa reconhece em particular que aquele homem poderia estar solto, se não tivesse apelado a César."
+      ],
+      aplicacao: "O instinto diante de quem nos julga é desejar que ele prove do mesmo. Paulo desejou que o juiz tivesse o melhor que ele próprio tinha.",
+      pergunta: "Consigo desejar o bem espiritual até de quem me julga?",
+      oracao: "Senhor, dá-me um coração que deseje o teu bem até para quem está me julgando."
     },
     "Atos 27": {
+      tema: "Calma no naufrágio",
       texto: "No naufrágio, Paulo, o prisioneiro, acaba se tornando a voz de calma no navio: “tende bom ânimo, porque não haverá perda da vida de nenhum de vós”. E ninguém morre, exatamente como fora dito.",
-      pergunta: "Tenho sido fonte de calma nas tempestades dos outros?"
+      versiculo: {
+        ref: "Atos 27:25",
+        texto: "Portanto, homens, tende bom ânimo; porque eu creio em Deus que assim será, conforme o que me foi dito."
+      },
+      estudo: [
+        "Catorze dias de tempestade, a carga lançada ao mar, nem sol nem estrelas à vista. Lucas escreve que toda esperança de se salvarem havia acabado. E o homem que estava no navio como prisioneiro era Paulo. Paulo havia avisado que a viagem terminaria em prejuízo, e o centurião preferiu ouvir o piloto e o dono do navio.",
+        "É o prisioneiro, porém, quem se levanta para falar: tende bom ânimo, nenhum de vós perderá a vida. E dá a razão, que não é otimismo — “eu creio em Deus que assim será, conforme o que me foi dito”.",
+        "Depois ele cuida do concreto: impede a fuga dos marinheiros, manda todos comerem, dá graças diante de todos. As 276 pessoas chegam à terra, e nenhuma se perde, exatamente como fora dito."
+      ],
+      aplicacao: "Nem sempre dá para acalmar a tempestade. Dá para ser a pessoa calma dentro dela — e isso muda o barco inteiro.",
+      pergunta: "Tenho sido fonte de calma nas tempestades dos outros?",
+      oracao: "Senhor, quando tudo balançar, que a minha confiança em ti sirva de chão para quem está ao meu lado."
     },
     "Atos 28": {
+      tema: "Sem impedimento",
       texto: "O livro termina em Roma, com Paulo preso em casa alugada, pregando “com toda a ousadia, sem impedimento algum”. Um final sem desfecho — porque a história da igreja continuaria depois dele.",
-      pergunta: "Tenho enxergado minha parte como capítulo de uma história que continua além de mim?"
+      versiculo: {
+        ref: "Atos 28:31",
+        texto: "Pregando o Reino de Deus, e ensinando com ousadia a doutrina do Senhor Jesus Cristo, sem impedimento algum."
+      },
+      estudo: [
+        "Náufrago em Malta, Paulo é picado por uma víbora e não morre; os moradores acham que é um deus. Depois segue para Roma — chegando, afinal, como prisioneiro, e não como missionário livre. Os irmãos de Roma saíram para encontrá-lo na estrada; ao vê-los, Paulo deu graças a Deus e tomou ânimo.",
+        "Em Roma, numa casa alugada, recebe os judeus e explica as Escrituras de manhã até a noite. De novo uns creem e outros não. Ele cita Isaías e continua recebendo todos os que vinham.",
+        "As últimas palavras do livro são “sem impedimento algum”, ditas sobre um homem acorrentado. E Lucas termina sem desfecho: não conta o julgamento nem a morte de Paulo. Porque a história não era dele."
+      ],
+      aplicacao: "A sua parte é um capítulo, não o livro inteiro. Fazer bem o pedaço que te coube e passar adiante já é o bastante.",
+      pergunta: "Tenho enxergado minha parte como capítulo de uma história que continua além de mim?",
+      oracao: "Senhor, que eu faça bem a minha parte e entregue o resto a ti, sabendo que a tua obra continua depois de mim."
     },
     "Romanos 1": {
       texto: "Paulo declara não se envergonhar do evangelho, “porque é o poder de Deus para salvação de todo aquele que crê”. E descreve a espiral humana: conhecer a Deus pela criação, não O glorificar, e ser entregue às próprias escolhas.",
