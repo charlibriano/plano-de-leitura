@@ -88,32 +88,116 @@
       pergunta: "Nas minhas próprias \"batalhas\" da semana, tenho parado pra reconhecer quem realmente está no controle?"
     },
     "Mateus 1": {
+      tema: "Nomes que ninguém esperava",
       texto: "A genealogia de Jesus inclui nomes que ninguém esperaria numa lista real: uma prostituta, uma estrangeira, um adultério coberto de vergonha. Deus não escondeu essas histórias — Ele as tornou parte da linhagem do Messias. A graça sempre trabalhou através de gente imperfeita.",
-      pergunta: "Consigo acreditar que minha própria história, com tudo que ela tem, também pode fazer parte da obra de Deus?"
+      versiculo: {
+        ref: "Mateus 1:21",
+        texto: "E ela dará à luz um filho, e tu chamarás seu nome Jesus; porque ele salvará seu povo de seus pecados."
+      },
+      estudo: [
+        "Mateus abre com uma lista de nomes, e para um leitor judeu aquilo era documento de identidade. O que chama atenção é quem está nela: Tamar, Raabe, Rute e “a que foi de Urias”. Quatro mulheres numa genealogia que normalmente só traria homens, e nenhuma com uma história limpa aos olhos daquela cultura.",
+        "Deus não limpou a ficha antes de registrar. A linhagem do Messias passa por engano, prostituição, estrangeira e adultério — e chega até José, que precisa de um anjo para não romper o noivado em silêncio.",
+        "E o nome dado ao menino explica a lista inteira: Jesus, “porque ele salvará seu povo de seus pecados”. A relação de antepassados já era o retrato do povo que ele vinha salvar."
+      ],
+      aplicacao: "Quem olha o próprio passado e conclui que Deus não teria o que fazer com aquilo está olhando para uma lista parecida com a do capítulo 1.",
+      pergunta: "Consigo acreditar que minha própria história, com tudo que ela tem, também pode fazer parte da obra de Deus?",
+      oracao: "Senhor, obrigado por não escolher gente pronta. Faz da minha história parte do que tu estás fazendo."
     },
     "Mateus 2": {
+      tema: "Adorar ou eliminar",
       texto: "Magos estrangeiros viajam de longe para adorar; um rei local trama pra matar. O mesmo Jesus provoca adoração e hostilidade — ainda hoje. José obedece cada instrução de Deus sem discutir, mesmo quando isso significa fugir no meio da noite.",
-      pergunta: "Minha resposta a Jesus tem sido mais parecida com a dos magos, ou com a de Herodes?"
+      versiculo: {
+        ref: "Mateus 2:2",
+        texto: "Onde está o Rei nascido dos Judeus? Porque vimos sua estrela no oriente, e viemos adorá-lo."
+      },
+      estudo: [
+        "Homens do oriente seguem uma estrela por meses para adorar um rei que nem era deles. Herodes, que mora a poucos quilômetros de Belém, não anda nem isso — e já quer matar.",
+        "Os que tinham a Escritura sabiam a resposta: os sacerdotes citam Miqueias de cor e apontam Belém. Mas nenhum deles vai junto. Saber onde o Messias estava não os moveu um passo.",
+        "José, por sua vez, obedece quatro vezes no mesmo capítulo, sempre à noite e sem explicação completa: foge para o Egito, volta, muda de cidade. E Mateus não esconde o custo — as crianças de Belém são mortas, e ele cita Jeremias: choro em Ramá. Mateus faz questão de mostrar que tudo ali cumpria profecia antiga: do Egito chamei o meu filho."
+      ],
+      aplicacao: "Diante de Jesus não existe neutralidade confortável: ou ele vale a viagem, ou incomoda. O lugar dos sacerdotes, que sabiam e não foram, é o mais fácil de ocupar.",
+      pergunta: "Minha resposta a Jesus tem sido mais parecida com a dos magos, ou com a de Herodes?",
+      oracao: "Senhor, não me deixes conhecer a tua Palavra e não me mover por ela."
     },
     "Mateus 3": {
+      tema: "A aprovação vem antes",
       texto: "João Batista vive no deserto, come gafanhotos, e prega arrependimento sem suavizar a mensagem. Quando Jesus é batizado — sem precisar disso pra si mesmo — o céu se abre e o Pai declara publicamente: \"este é o meu Filho amado\". A aprovação vem antes de qualquer milagre.",
-      pergunta: "Vivo buscando a aprovação de Deus através de esforço, ou já descanso em ser amado(a) por Ele?"
+      versiculo: {
+        ref: "Mateus 3:17",
+        texto: "E eis uma voz dos céus, dizendo: Este é o meu Filho amado, em quem me agrado."
+      },
+      estudo: [
+        "João prega no deserto, come gafanhotos e mel, e não poupa ninguém: chama de raça de víboras os líderes religiosos que vinham se batizar, e cobra fruto digno de arrependimento. Ele também não promete facilidade a quem o procurava: já fala de machado posto à raiz e de joio que será queimado.",
+        "Então chega Jesus pedindo batismo. João resiste, com razão: era ele quem precisava ser batizado. Jesus insiste, e entra na água dos pecadores sem ter pecado nenhum.",
+        "E o céu se abre antes de qualquer milagre, antes de qualquer sermão, antes do primeiro discípulo chamado: “Este é o meu Filho amado, em quem me agrado”. A aprovação do Pai não foi conquistada por desempenho — veio antes do currículo."
+      ],
+      aplicacao: "Quem trabalha para ser aprovado por Deus inverteu a ordem do evangelho. Primeiro vem o amor do Pai; o serviço nasce daí, e não o contrário.",
+      pergunta: "Vivo buscando a aprovação de Deus através de esforço, ou já descanso em ser amado(a) por Ele?",
+      oracao: "Pai, ensina-me a servir porque sou amado, e não para ser amado."
     },
     "Mateus 4": {
+      tema: "Está escrito",
       texto: "No deserto, faminto, Jesus é tentado exatamente nos pontos mais óbvios: pão, poder, proteção fácil. Cada vez, Ele responde com a Palavra, não com força própria. A vitória sobre a tentação começou muito antes da provação — começou no conhecimento das Escrituras.",
-      pergunta: "Quando sou tentado(a), recorro à Palavra como Jesus fez, ou tento resolver sozinho(a)?"
+      versiculo: {
+        ref: "Mateus 4:4",
+        texto: "Está escrito: Não só de pão viverá o ser humano, mas de toda palavra que sai da boca de Deus."
+      },
+      estudo: [
+        "O Espírito leva Jesus ao deserto, e ele passa quarenta dias sem comer. A tentação não chega na fraqueza moral: chega na fome, no cansaço, no ponto em que qualquer um cederia.",
+        "As três propostas são atalhos: pão sem esperar, fama sem cruz, reinos sem Calvário. O tentador chega a citar um salmo — texto na boca errada continua sendo texto. Repare que as três respostas vêm do mesmo livro, Deuteronômio, e das lembranças de um povo que falhou no deserto onde Jesus venceu.",
+        "Jesus responde três vezes com Deuteronômio. Não discute, não negocia, não usa poder: usa a Palavra que já estava guardada. A vitória daquele dia foi preparada muito antes dele."
+      ],
+      aplicacao: "Ninguém abre a Bíblia pela primeira vez no meio da tentação. O que sustenta na hora é o que foi lido quando não havia crise nenhuma.",
+      pergunta: "Quando sou tentado(a), recorro à Palavra como Jesus fez, ou tento resolver sozinho(a)?",
+      oracao: "Senhor, guarda a tua Palavra em mim agora, para que ela esteja lá quando eu precisar."
     },
     "Mateus 5": {
+      tema: "O avesso",
       texto: "As bem-aventuranças invertem a lógica do mundo: bem-aventurados os pobres em espírito, os que choram, os mansos. Jesus não está descrevendo uma vida fácil — está descrevendo um coração que depende de Deus mais do que de si mesmo.",
-      pergunta: "Qual dessas bem-aventuranças mais desafia a forma como tenho vivido essa semana?"
+      versiculo: {
+        ref: "Mateus 5:3",
+        texto: "Benditos são os humildes de espírito, porque deles é o Reino dos céus."
+      },
+      estudo: [
+        "Jesus sobe o monte e a primeira palavra do sermão é “benditos”. Mas a lista de felizes é estranha: os humildes de espírito, os que choram, os mansos, os que têm fome de justiça, os perseguidos.",
+        "Não é elogio à tristeza nem à pobreza em si. É a descrição de quem não tem onde se apoiar além de Deus — e descobre que isso basta. O Reino pertence a quem chegou ao fim dos próprios recursos.",
+        "Daí em diante ele aprofunda a Lei em vez de afrouxá-la: a ira é parente do homicídio, o olhar cobiçoso é parente do adultério, e o amor se estende até ao inimigo. Quem achava que cumpria tudo descobre que não cumpria nada."
+      ],
+      aplicacao: "Vale ler as bem-aventuranças como espelho, e não como meta. Elas mostram onde você depende de Deus — e é exatamente aí que o Reino entra.",
+      pergunta: "Qual dessas bem-aventuranças mais desafia a forma como tenho vivido essa semana?",
+      oracao: "Senhor, ensina-me a ser pobre de espírito, sabendo que sem ti eu não tenho nada."
     },
     "Mateus 6": {
+      tema: "Onde está o tesouro",
       texto: "\"Não podeis servir a Deus e ao dinheiro.\" No meio do Sermão do Monte, Jesus fala sobre oração, jejum e ansiedade — e a raiz de tudo é a mesma: onde está o meu tesouro, ali estará meu coração. As aves do céu não semeiam, e mesmo assim são sustentadas.",
-      pergunta: "Onde tenho colocado minha confiança essa semana: nas minhas provisões, ou no Pai que sustenta as aves?"
+      versiculo: {
+        ref: "Mateus 6:21",
+        texto: "Porque onde estiver o vosso tesouro, ali estará também o vosso coração."
+      },
+      estudo: [
+        "Três práticas piedosas, um mesmo aviso: esmola, oração e jejum não são para plateia. Quem faz para ser visto já recebeu o pagamento — e o pagamento era pequeno.",
+        "No meio disso, Jesus ensina a oração mais conhecida do mundo e fala de perdão. Depois se volta para o dinheiro: tesouro no céu, olho bom, e a frase que não deixa saída — não dá para servir a Deus e ao dinheiro.",
+        "A ansiedade entra no mesmo bloco porque é a mesma questão. As aves não semeiam, os lírios não fiam, e ainda assim são sustentados. “Buscai primeiro o Reino” não é descuido com o amanhã; é saber de quem o amanhã depende."
+      ],
+      aplicacao: "Onde vão o seu dinheiro e o seu tempo, o coração vai atrás; nunca o contrário. Dá para descobrir no que você confia olhando o extrato e a agenda.",
+      pergunta: "Onde tenho colocado minha confiança essa semana: nas minhas provisões, ou no Pai que sustenta as aves?",
+      oracao: "Pai, livra-me de viver ansioso por aquilo que tu já prometeste sustentar."
     },
     "Mateus 7": {
+      tema: "Ouvir e fazer",
       texto: "\"Não julgueis\" não é sobre nunca discernir certo e errado — é sobre examinar a própria trave antes de apontar o cisco no outro. Jesus fecha o sermão com uma escolha clara: casa sobre a rocha ou sobre a areia. Ouvir não basta; é preciso praticar.",
-      pergunta: "Tenho só ouvido a Palavra essa semana, ou ela realmente virou prática na minha vida?"
+      versiculo: {
+        ref: "Mateus 7:24",
+        texto: "Portanto todo o que ouve estas minhas palavras e as pratica, eu o compararei ao homem prudente, que construiu sua casa sobre a rocha."
+      },
+      estudo: [
+        "“Não julgueis” não é proibição de discernir — poucas linhas depois Jesus manda cuidado com os falsos profetas, que se conhecem pelos frutos. É proibição de medir o outro por uma régua que não aplicamos a nós: tira a trave, depois enxerga o cisco.",
+        "Em seguida vem o convite para pedir, buscar e bater, com a lógica mais simples do sermão: se pais maus sabem dar coisas boas aos filhos, quanto mais o Pai do céu. E logo em seguida a porta estreita, que pouca gente acha, e o aviso de que nem todo o que diz “Senhor, Senhor” entra no Reino.",
+        "E o fecho é uma obra: duas casas, a mesma chuva, o mesmo vento. A diferença não está na tempestade, está no alicerce. Ouvir e não praticar é construir na areia."
+      ],
+      aplicacao: "O teste do sermão não é concordar com ele. É escolher hoje uma frase dele e fazer, antes que a semana acabe.",
+      pergunta: "Tenho só ouvido a Palavra essa semana, ou ela realmente virou prática na minha vida?",
+      oracao: "Senhor, não me deixes confundir admirar a tua Palavra com obedecer a ela."
     },
     "Êxodo 1": {
       texto: "Gerações depois de José, “levantou-se sobre o Egito um novo rei que não conhecia a José”. O medo do faraó gera opressão, e a opressão gera crescimento — “quanto mais os afligiam, tanto mais eles se multiplicavam”. No meio disso, duas parteiras desobedecem a ordem de matar por temerem mais a Deus do que ao rei.",
@@ -3776,88 +3860,340 @@
       pergunta: "Tenho esperança de que Deus fala de novo, mesmo depois de longos períodos de silêncio?"
     },
     "Mateus 8": {
+      tema: "O toque",
       texto: "Um leproso se aproxima dizendo “se quiseres, podes limpar-me”, e Jesus faz o impensável: estende a mão e o toca antes de curá-lo. Ele podia curar só com a palavra — o toque era desnecessário para a cura, e essencial para a pessoa.",
-      pergunta: "Tenho me aproximado de quem a sociedade evita, ou ajudado sempre à distância?"
+      versiculo: {
+        ref: "Mateus 8:3",
+        texto: "Jesus estendeu a mão e o tocou, dizendo: Quero, sê limpo. E logo ele ficou limpo de sua lepra."
+      },
+      estudo: [
+        "O leproso vivia fora da cidade, obrigado a avisar que era impuro para que ninguém se aproximasse. Ele chega com uma fé cuidadosa: “se quiseres, podes me limpar”. Não duvida do poder; não presume a vontade.",
+        "Jesus poderia ter curado só com a palavra, como faz logo depois com o servo do centurião, à distância. Mas estende a mão e toca. O toque era desnecessário para a cura e essencial para aquele homem, que talvez não fosse tocado havia anos.",
+        "O capítulo segue com o centurião, a sogra de Pedro, a tempestade acalmada. E, no meio, uma frase dura: as raposas têm covis, as aves têm ninhos, mas o Filho do homem não tem onde recostar a cabeça."
+      ],
+      aplicacao: "Ajudar à distância é mais limpo e mais seguro. O evangelho, porém, foi entregue de perto.",
+      pergunta: "Tenho me aproximado de quem a sociedade evita, ou ajudado sempre à distância?",
+      oracao: "Senhor, dá-me coragem de chegar perto de quem todo mundo evita."
     },
     "Mateus 9": {
+      tema: "Olhar de compaixão",
       texto: "Jesus chama Mateus, cobrador de impostos, do próprio posto de trabalho, e come com “publicanos e pecadores”. Aos que criticam, responde: “os sãos não precisam de médico, senão os doentes”. E ao ver as multidões, “moveu-se de íntima compaixão”.",
-      pergunta: "Tenho me movido de compaixão pelas pessoas, ou de julgamento sobre elas?"
+      versiculo: {
+        ref: "Mateus 9:36",
+        texto: "Quando ele viu as multidões, teve compaixão delas, porque andavam cansadas e desamparadas, como ovelhas que não têm pastor."
+      },
+      estudo: [
+        "Jesus chama Mateus no posto de cobrança de impostos — a profissão mais odiada da região — e logo está à mesa com gente que os religiosos não cumprimentavam.",
+        "A crítica vem rápido, e a resposta é de médico: quem está são não precisa de médico. E ele os manda aprender o que significa “misericórdia quero, e não sacrifício”. No mesmo capítulo ele cura a mulher que sangrava havia doze anos e ressuscita a filha de um chefe da sinagoga: ninguém é impuro demais nem importante demais.",
+        "O capítulo termina com Jesus percorrendo cidades e vilas, e Mateus registra o que ele viu: multidões cansadas e desamparadas, como ovelhas sem pastor. Antes de falar em seara e trabalhadores, houve compaixão."
+      ],
+      aplicacao: "É possível olhar para as mesmas pessoas e enxergar preguiça, erro ou ameaça. Jesus enxergou gente sem pastor — e esse olhar muda tudo o que vem depois.",
+      pergunta: "Tenho me movido de compaixão pelas pessoas, ou de julgamento sobre elas?",
+      oracao: "Senhor, troca o meu olhar. Que eu veja as pessoas como tu as vês."
     },
     "Mateus 10": {
+      tema: "Pardais contados",
       texto: "Ao enviar os doze, Jesus não promete facilidade: “eis que vos envio como ovelhas ao meio de lobos”. E ainda assim garante que nem um pardal cai sem o Pai saber, e que os cabelos da cabeça estão todos contados.",
-      pergunta: "Consigo aceitar um chamado difícil confiando no cuidado detalhado de Deus?"
+      versiculo: {
+        ref: "Mateus 10:29-31",
+        texto: "Não se vendem dois pardais por uma pequena moeda? Mas nem um deles cairá em terra contra a vontade de vosso Pai. E até os cabelos de vossas cabeças estão todos contados. Assim, não tenhais medo; mais valeis vós que muitos pardais."
+      },
+      estudo: [
+        "Ao enviar os doze, Jesus é honesto sobre o que vem: ovelhas no meio de lobos, açoites, tribunais, divisão dentro de casa. Nada de estrada limpa. Ele envia gente comum — pescadores, um cobrador de impostos — e manda que vão sem levar ouro, prata ou bolsa.",
+        "Três vezes, porém, ele repete “não temais”. E a razão não é que nada vai acontecer: é que nada acontece fora do alcance do Pai. Nem um pardal, vendido por quase nada, cai sem ele.",
+        "“E até os cabelos de vossas cabeças estão todos contados.” O cuidado de Deus é detalhado a esse ponto — e, ainda assim, o pardal cai. A promessa não é de ausência de dor; é de ausência de abandono."
+      ],
+      aplicacao: "Quando o chamado é difícil, o conforto que a Bíblia oferece não é a garantia de que vai dar tudo certo, e sim que você não saiu do campo de visão de Deus.",
+      pergunta: "Consigo aceitar um chamado difícil confiando no cuidado detalhado de Deus?",
+      oracao: "Pai, se eu tiver medo, que ele não me cale. Tu sabes contar até os meus cabelos."
     },
     "Mateus 11": {
+      tema: "Dúvida na prisão",
       texto: "João Batista, na prisão, manda perguntar se Jesus é mesmo aquele que havia de vir. Jesus não o repreende pela dúvida — responde com evidências. E convida: “vinde a mim, todos os que estais cansados e oprimidos”.",
-      pergunta: "Tenho levado minhas dúvidas honestas a Jesus, como João fez?"
+      versiculo: {
+        ref: "Mateus 11:28",
+        texto: "Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar."
+      },
+      estudo: [
+        "João Batista, o mesmo que apontou o Cordeiro de Deus, manda da prisão a pergunta mais crua do evangelho: és tu aquele que havia de vir, ou esperamos outro?",
+        "Jesus não o repreende. Manda contar o que estavam vendo: cegos veem, coxos andam, pobres recebem boa notícia. E então, diante da multidão, elogia João como a ninguém. A dúvida do profeta não o rebaixou. Jesus também lamenta as cidades que viram mais milagres e não se arrependeram, e agradece ao Pai por revelar essas coisas aos pequeninos.",
+        "O capítulo termina com o convite mais conhecido: “Vinde a mim todos vós que estais cansados e sobrecarregados”. Jugo ainda é jugo, tem trabalho — mas é o jugo de alguém manso e humilde de coração."
+      ],
+      aplicacao: "Levar a dúvida a Jesus é bem diferente de alimentá-la longe dele. João perguntou direto, e recebeu resposta e elogio.",
+      pergunta: "Tenho levado minhas dúvidas honestas a Jesus, como João fez?",
+      oracao: "Senhor, quando eu duvidar, que eu leve a dúvida a ti em vez de me afastar."
     },
     "Mateus 12": {
+      tema: "Misericórdia, não sacrifício",
       texto: "Diante da acusação de quebrar o sábado, Jesus declara: “misericórdia quero, e não sacrifício” e afirma ser Senhor do sábado. Ele não quebrou a lei — revelou o propósito dela, que sempre foi o bem das pessoas.",
-      pergunta: "Tenho usado princípios corretos de um jeito que machuca em vez de ajudar?"
+      versiculo: {
+        ref: "Mateus 12:7",
+        texto: "Mas se vós soubésseis o que significa: “Quero misericórdia, e não sacrifício”, não condenaríeis os inocentes."
+      },
+      estudo: [
+        "Duas cenas de sábado: discípulos com fome colhendo espigas, e um homem de mão atrofiada na sinagoga. Nos dois casos, os fariseus se incomodam mais com a regra do que com a pessoa.",
+        "Jesus argumenta com a própria Escritura deles — Davi e os pães, os sacerdotes que trabalham no sábado — e cita Oseias: “Quero misericórdia, e não sacrifício”. Depois pergunta quem, tendo uma ovelha caída num buraco, não a tiraria naquele dia.",
+        "Ele não revogou o sábado; revelou para que ele existia. E a inversão fica completa no fim: curado o homem, os religiosos saem dali para planejar como matá-lo — no sábado. No meio disso ele diz que ali estava alguém maior que o templo, maior que Jonas e maior que Salomão — era essa a verdadeira questão."
+      ],
+      aplicacao: "Princípio certo aplicado sem misericórdia vira arma. Dá para estar tecnicamente correto e estar do lado errado.",
+      pergunta: "Tenho usado princípios corretos de um jeito que machuca em vez de ajudar?",
+      oracao: "Senhor, não me deixes usar a tua verdade para ferir quem tu queres curar."
     },
     "Mateus 13": {
+      tema: "Vale tudo o que tem",
       texto: "As parábolas do Reino: o semeador, o joio, o grão de mostarda, o tesouro escondido. O Reino cresce devagar, cresce escondido e vale tudo que a pessoa tem — três verdades que contrariam a expectativa de espetáculo.",
-      pergunta: "Que tipo de solo meu coração tem sido para a Palavra que recebo?"
+      versiculo: {
+        ref: "Mateus 13:44",
+        texto: "O Reino dos céus também é semelhante a um tesouro escondido num campo, que um homem, depois de achá-lo, escondeu. Então, em sua alegria, vai, vende tudo quanto tem, e compra aquele campo."
+      },
+      estudo: [
+        "Sete parábolas para uma pergunta: como é o Reino? As respostas contrariam a expectativa de espetáculo. Ele começa pequeno como semente de mostarda, trabalha escondido como fermento e cresce junto do joio, sem arrancar tudo agora. E ele mesmo explica por que fala assim: as parábolas revelam a quem quer ouvir e escondem de quem só veio observar.",
+        "No semeador, a semente é sempre a mesma; o que muda é o chão. Caminho duro, pedra, espinho, boa terra — e os espinhos têm nome: as preocupações e o engano das riquezas.",
+        "No meio vem a parábola mais curta e mais radical: um homem acha um tesouro escondido e, “em sua alegria”, vende tudo e compra o campo. Não é sacrifício amargo. É troca feliz de quem entendeu o que achou."
+      ],
+      aplicacao: "Se seguir a Jesus parece só perda, talvez o tesouro ainda não tenha sido visto de verdade. Quem vê, vende alegre.",
+      pergunta: "Que tipo de solo meu coração tem sido para a Palavra que recebo?",
+      oracao: "Senhor, abre meus olhos para o valor do teu Reino, e torna leve o que ele me custar."
     },
     "Mateus 14": {
+      tema: "O vento",
       texto: "Ao saber da morte de João, Jesus se retira para orar — e é seguido pela multidão. Alimenta cinco mil, depois anda sobre as águas. Pedro caminha até olhar para o vento; Jesus estende a mão imediatamente.",
-      pergunta: "Tenho tirado os olhos de Jesus por causa do “vento” ao redor?"
+      versiculo: {
+        ref: "Mateus 14:31",
+        texto: "Imediatamente Jesus estendeu a mão, segurou-o, e disse-lhe: Homem de pouca fé, por que duvidaste?"
+      },
+      estudo: [
+        "Jesus recebe a notícia da morte de João e se retira para um lugar deserto. A multidão o segue mesmo assim, e ele, em vez de pedir espaço, tem compaixão e cura os doentes.",
+        "Cinco pães, dois peixes, cinco mil homens além de mulheres e crianças, e doze cestos sobrando. Depois manda os discípulos à frente e sobe sozinho ao monte para orar — o luto que não teve de manhã ele busca à noite. Mateus registra que, antes de partir os pães, ele olhou para o céu e abençoou — o milagre começou em oração.",
+        "Na madrugada vem andando sobre o mar. Pedro pede para ir, e vai — até ver o vento. Mateus é preciso: ele afunda quando olha para a tempestade, e Jesus estende a mão “imediatamente”."
+      ],
+      aplicacao: "Pedro falhou dentro de um passo de fé que ninguém mais deu. E, mesmo afundando, estava perto o bastante para ser alcançado pela mão.",
+      pergunta: "Tenho tirado os olhos de Jesus por causa do “vento” ao redor?",
+      oracao: "Senhor, quando o vento me assustar, que eu grite por ti em vez de recuar."
     },
     "Mateus 15": {
+      tema: "Lábios e coração",
       texto: "Jesus confronta a tradição que anulava o mandamento de honrar pai e mãe, citando Isaías: “este povo honra-me com os lábios, mas o seu coração está longe de mim”. Depois, elogia a fé insistente de uma mulher cananeia.",
-      pergunta: "Existe alguma tradição minha que, na prática, está anulando o que Deus pede?"
+      versiculo: {
+        ref: "Mateus 15:8",
+        texto: "Este povo com sua boca se aproxima de mim, e com os lábios me honra; mas o seu coração está longe de mim."
+      },
+      estudo: [
+        "A discussão começa com mãos não lavadas e termina em outro lugar. Jesus mostra que a tradição deles tinha inventado um jeito de não sustentar os pais: bastava declarar o dinheiro como oferta. A regra humana anulava o mandamento de Deus.",
+        "Então cita Isaías: “com os lábios me honra, mas o seu coração está longe de mim”. E ensina que o que contamina não entra pela boca — sai do coração. Os discípulos vêm avisar que os fariseus se ofenderam, e ele responde que toda planta que o Pai não plantou será arrancada.",
+        "Logo em seguida, uma mulher cananeia, estrangeira e fora de toda regra de pureza, insiste, argumenta e ouve o elogio: grande é a tua fé. O contraste com os religiosos do início do capítulo é proposital."
+      ],
+      aplicacao: "Vale examinar os costumes que você defende: se algum deles passou a impedir o que Deus pede, virou tradição contra mandamento.",
+      pergunta: "Existe alguma tradição minha que, na prática, está anulando o que Deus pede?",
+      oracao: "Senhor, examina o meu coração por trás dos meus hábitos religiosos."
     },
     "Mateus 16": {
+      tema: "Negar-se",
       texto: "Pedro confessa “tu és o Cristo, o Filho do Deus vivo” e é elogiado — e minutos depois é repreendido por rejeitar a cruz. Fé verdadeira reconhece quem Jesus é e aceita o caminho que Ele escolheu percorrer.",
-      pergunta: "Aceito o Jesus real, ou a versão Dele que eu preferiria que existisse?"
+      versiculo: {
+        ref: "Mateus 16:24",
+        texto: "Se alguém quiser vir após mim, negue-se a si mesmo, tome sobre si a sua cruz, e siga-me."
+      },
+      estudo: [
+        "Em Cesareia de Filipe, Jesus pergunta quem o povo diz que ele é, e depois estreita a pergunta: e vós? Pedro responde com a confissão que sustenta o evangelho — tu és o Cristo, o Filho do Deus vivo. Antes disso ele os adverte sobre o fermento dos fariseus, e eles entendem que era sobre pão esquecido — ainda estavam longe.",
+        "Minutos depois, quando Jesus anuncia que vai sofrer e morrer, o mesmo Pedro o repreende, e ouve a resposta mais dura do capítulo. Ele acertou o nome e errou o caminho.",
+        "Aí vem a condição: negar-se, tomar a cruz, seguir. E a lógica que atravessa todo o evangelho — quem quiser salvar a própria vida vai perdê-la, e quem a perder por causa dele vai achá-la."
+      ],
+      aplicacao: "Dá para confessar Jesus corretamente e, logo em seguida, querer um Jesus sem cruz. O teste não é o que dizemos dele, é o caminho dele que aceitamos.",
+      pergunta: "Aceito o Jesus real, ou a versão Dele que eu preferiria que existisse?",
+      oracao: "Senhor, não me deixes montar um Cristo do meu gosto. Dá-me o verdadeiro, com a cruz que vem junto."
     },
     "Mateus 17": {
+      tema: "Descer o monte",
       texto: "Na transfiguração, Pedro quer construir três tendas e ficar ali. A voz do Pai interrompe: “este é o meu Filho amado... a ele ouvi”. Descer do monte para enfrentar a necessidade lá embaixo fazia parte do plano.",
-      pergunta: "Tenho querido permanecer nos momentos altos, evitando descer para o trabalho real?"
+      versiculo: {
+        ref: "Mateus 17:5",
+        texto: "E eis que uma voz da nuvem disse: Este é o meu Filho amado, em quem me agrado; a ele ouvi."
+      },
+      estudo: [
+        "No alto do monte, Jesus se transfigura, e Moisés e Elias aparecem. Pedro reage com o que sabe fazer: propõe construir três tendas e ficar ali.",
+        "A nuvem o interrompe no meio da frase. E a voz do Pai não diz “fiquem”: diz quem é o Filho e dá uma ordem curta — “a ele ouvi”. Quando olham de novo, Moisés e Elias sumiram. Sobrou Jesus só.",
+        "No dia seguinte eles descem, e lá embaixo há um pai desesperado com um filho que os discípulos não conseguiram ajudar. O monte não era destino; era preparo para o vale. E, quando o menino é curado, a explicação dada aos discípulos é sobre fé do tamanho de um grão de mostarda, não sobre técnica."
+      ],
+      aplicacao: "Experiência espiritual que não desce o monte vira tenda. A medida dela é o que você faz quando o culto acaba.",
+      pergunta: "Tenho querido permanecer nos momentos altos, evitando descer para o trabalho real?",
+      oracao: "Senhor, obrigado pelos momentos no alto. Dá-me força para o que me espera embaixo."
     },
     "Mateus 18": {
+      tema: "Parar de contar",
       texto: "Sobre grandeza, Jesus coloca uma criança no meio. Sobre a ovelha perdida, o pastor deixa as noventa e nove. E sobre perdão, responde a Pedro: setenta vezes sete — número que existe para acabar com a contagem.",
-      pergunta: "Tenho contado ofensas, quando Jesus mandou parar de contar?"
+      versiculo: {
+        ref: "Mateus 18:22",
+        texto: "Jesus lhe respondeu: Eu não te digo até sete, mas sim até setenta vezes sete."
+      },
+      estudo: [
+        "A pergunta era sobre grandeza, e Jesus põe uma criança no meio — alguém sem posição nenhuma naquela sociedade. Depois avisa, com palavras pesadas, sobre escandalizar os pequenos. Ele diz que é melhor entrar na vida maneta ou coxo do que ser lançado no fogo com tudo — a linguagem é proposital de tão forte.",
+        "Vem então a ovelha perdida: o pastor deixa as noventa e nove no monte e vai atrás de uma. E o processo de reconciliação, passo a passo, com o objetivo declarado de “ganhar teu irmão” — não de vencer a discussão.",
+        "Pedro acha que está sendo generoso oferecendo sete perdões. Jesus responde setenta vezes sete, número grande o bastante para acabar com a planilha. E conta a parábola do servo perdoado em uma fortuna que aperta o colega por centavos."
+      ],
+      aplicacao: "Quem ainda sabe o número exato das ofensas que sofreu ainda não parou de contar. É disso que a parábola trata.",
+      pergunta: "Tenho contado ofensas, quando Jesus mandou parar de contar?",
+      oracao: "Senhor, lembra-me do tanto que me perdoaste quando eu for medir o que me devem."
     },
     "Mateus 19": {
+      tema: "O que não dá para soltar",
       texto: "Jesus reafirma o casamento como união que “o homem não separe”, abençoa crianças e conversa com o jovem rico, que se afasta triste. A única pessoa nos evangelhos que Jesus convida e vai embora sai por causa de bens.",
-      pergunta: "Existe algo que eu não conseguiria soltar se Jesus pedisse?"
+      versiculo: {
+        ref: "Mateus 19:21",
+        texto: "Se queres ser completo, vai, vende o que tens, e dá aos pobres. Assim terás um tesouro no céu. Então vem, segue-me."
+      },
+      estudo: [
+        "Perguntado sobre divórcio, Jesus volta ao princípio: Deus fez homem e mulher, e o que Deus ajuntou o homem não separe. Os discípulos acham o padrão alto demais; ele não o abaixa.",
+        "Trazem crianças, e os discípulos tentam impedir. Jesus as recebe: dos que são como elas é o Reino. Duas vezes no mesmo capítulo, quem parecia desimportante é posto no centro.",
+        "Então chega um jovem rico, correto e sincero, perguntando o que lhe falta. Jesus mira o ponto certo: vende o que tens, dá aos pobres, vem e segue-me. E ele vai embora triste. É a única pessoa nos evangelhos que Jesus convida e que recusa. Pedro ainda pergunta o que eles ganharão por terem deixado tudo, e Jesus responde com promessa e com um aviso: muitos primeiros serão últimos."
+      ],
+      aplicacao: "A pergunta do capítulo é simples e incômoda: existe alguma coisa que, se Jesus pedisse, você não entregaria? Ali está o seu ponto.",
+      pergunta: "Existe algo que eu não conseguiria soltar se Jesus pedisse?",
+      oracao: "Senhor, mostra-me o que eu seguro com mais força do que seguro a ti."
     },
     "Mateus 20": {
+      tema: "Salário igual",
       texto: "Na parábola dos trabalhadores, todos recebem o mesmo salário e os primeiros reclamam. E Jesus define a grandeza: “o Filho do homem não veio para ser servido, mas para servir, e dar a sua vida em resgate de muitos”.",
-      pergunta: "Já me incomodei com a generosidade de Deus para com outra pessoa?"
+      versiculo: {
+        ref: "Mateus 20:28",
+        texto: "Assim como o Filho do homem não veio para ser servido, mas sim para servir, e para dar a sua vida em resgate por muitos."
+      },
+      estudo: [
+        "A parábola é quase ofensiva: trabalhadores contratados às seis da manhã e às cinco da tarde recebem o mesmo. Quem trabalhou o dia inteiro reclama — e, tecnicamente, não foi lesado: recebeu o combinado. E ela vem logo depois do jovem rico, como resposta à pergunta de Pedro sobre recompensa: no Reino, a conta não é de horas trabalhadas.",
+        "A resposta do dono expõe a raiz: teu olho é mau porque eu sou bom? O incômodo não era com injustiça, era com generosidade dirigida a outro.",
+        "Logo depois, a mãe de Tiago e João pede os dois melhores lugares para os filhos, e os outros dez ficam indignados — provavelmente porque não pediram primeiro. Aí Jesus define grandeza ao contrário: quem quiser ser maior entre vós, seja servo."
+      ],
+      aplicacao: "Ciúme da graça que Deus deu a outro é um sentimento religioso muito comum e muito pouco confessado.",
+      pergunta: "Já me incomodei com a generosidade de Deus para com outra pessoa?",
+      oracao: "Senhor, livra-me de medir o teu favor comparando com o que deste a outros."
     },
     "Mateus 21": {
+      tema: "Casa de oração",
       texto: "Jesus entra em Jerusalém montado num jumentinho, aclamado como rei — e vai direto purificar o templo, derrubando as mesas dos cambistas. “A minha casa será chamada casa de oração, mas vós a tendes convertido em covil de salteadores.”",
-      pergunta: "Existe algo na minha vida que deveria ser lugar de oração e virou outra coisa?"
+      versiculo: {
+        ref: "Mateus 21:13",
+        texto: "Está escrito: “Minha casa será chamada casa de oração”; mas vós a tornastes em covil de ladrões!"
+      },
+      estudo: [
+        "Jesus entra em Jerusalém num jumentinho, cumprindo Zacarias, e a cidade se agita. A multidão grita hosana — a mesma cidade que poucos dias depois gritaria outra coisa.",
+        "E ele vai direto ao templo. Derruba as mesas dos cambistas e as cadeiras dos que vendiam pombas, e cita Isaías e Jeremias: minha casa será chamada casa de oração, mas vós a tornastes em covil de ladrões.",
+        "Logo depois, cegos e coxos vêm a ele ali mesmo, e ele os cura. O comércio ocupava justamente o pátio onde os de fora podiam orar. Limpar não foi destruir: foi devolver o lugar à sua função. Em seguida os chefes dos sacerdotes questionam sua autoridade, e ele conta a parábola dos dois filhos: um disse não e foi, o outro disse sim e não foi."
+      ],
+      aplicacao: "Vale olhar o que foi ocupado por outra coisa: um tempo que era de oração, uma casa que era de acolher, um dom que virou negócio.",
+      pergunta: "Existe algo na minha vida que deveria ser lugar de oração e virou outra coisa?",
+      oracao: "Senhor, limpa o que em mim mudou de função sem eu perceber."
     },
     "Mateus 22": {
+      tema: "Os dois mandamentos",
       texto: "Perguntado sobre o maior mandamento, Jesus resume tudo: amar a Deus de todo o coração e ao próximo como a si mesmo — “destes dois mandamentos dependem toda a lei e os profetas”.",
-      pergunta: "Se toda a lei depende desses dois, como eu tenho me saído neles?"
+      versiculo: {
+        ref: "Mateus 22:37-39",
+        texto: "Amarás ao Senhor teu Deus com todo o teu coração, com toda a tua alma, e com todo o teu entendimento: este é o primeiro e grande mandamento. E o segundo, semelhante a este: Amarás o teu próximo como a ti mesmo."
+      },
+      estudo: [
+        "O capítulo é uma sequência de armadilhas: herodianos com a pergunta do imposto, saduceus com a mulher dos sete maridos, fariseus com a questão do maior mandamento. Cada grupo tentando pegá-lo numa palavra. Ele abre com a parábola do banquete de casamento, em que os convidados recusam o convite e a sala é enchida com gente da rua.",
+        "Ele responde a todas e, na última, resume a Lei inteira em dois verbos: amar a Deus com tudo, amar o próximo como a si mesmo. Destes dois dependem toda a Lei e os Profetas.",
+        "Repare que um não substitui o outro. Não existe amor a Deus que dispense o próximo, nem serviço ao próximo que dispense Deus. E o capítulo termina com Jesus fazendo a pergunta que ninguém soube responder: de quem o Cristo é filho?"
+      ],
+      aplicacao: "Se tudo depende desses dois mandamentos, é por eles que vale medir a semana — e não pela quantidade de atividade religiosa.",
+      pergunta: "Se toda a lei depende desses dois, como eu tenho me saído neles?",
+      oracao: "Senhor, ensina-me a te amar de verdade e a amar quem está perto de mim."
     },
     "Mateus 23": {
+      tema: "Caiado por fora",
       texto: "Sete “ais” contra a hipocrisia religiosa: sepulcros caiados, bonitos por fora e mortos por dentro; guias que coam o mosquito e engolem o camelo. Jesus é mais duro com religiosos hipócritas do que com qualquer pecador público.",
-      pergunta: "Existe alguma área em que estou caiado por fora e vazio por dentro?"
+      versiculo: {
+        ref: "Mateus 23:28",
+        texto: "Assim também vós, por fora, realmente pareceis justos às pessoas, mas por dentro estais cheios de hipocrisia e de injustiça."
+      },
+      estudo: [
+        "Jesus reconhece a autoridade do ensino que os escribas transmitiam e manda o povo ouvir — mas não imitar, porque dizem e não fazem. O problema não era a doutrina: era a distância entre ela e a vida.",
+        "Os “ais” se repetem: amarram fardos pesados nos ombros dos outros e não movem um dedo, gostam dos primeiros lugares, coam o mosquito e engolem o camelo, limpam o copo por fora. E a imagem mais forte: sepulcros caiados, bonitos por fora, cheios de ossos por dentro.",
+        "Mas o capítulo não termina em ira. Termina em choro: “Jerusalém, Jerusalém... quantas vezes eu quis ajuntar os teus filhos, como a galinha ajunta os seus pintinhos, e não quisestes”. A denúncia mais dura da Bíblia sai de alguém que estava lamentando."
+      ],
+      aplicacao: "Jesus foi mais duro com religiosos aparentes do que com pecadores escancarados. Vale perguntar qual parte da sua vida é vitrine.",
+      pergunta: "Existe alguma área em que estou caiado por fora e vazio por dentro?",
+      oracao: "Senhor, prefiro ser pequeno e inteiro a ser admirado e vazio. Limpa o que está por dentro."
     },
     "Mateus 24": {
+      tema: "Ninguém sabe",
       texto: "Sobre o fim dos tempos, Jesus adverte contra falsos cristos e alarmismo, e afirma que ninguém sabe o dia nem a hora — “nem os anjos, nem o Filho”. O foco não é calcular a data, é permanecer fiel até lá.",
-      pergunta: "Tenho me distraído com especulações em vez de viver preparado hoje?"
+      versiculo: {
+        ref: "Mateus 24:36",
+        texto: "Porém daquele dia e hora, ninguém sabe, nem os anjos do céu, a não ser meu Pai somente."
+      },
+      estudo: [
+        "Os discípulos perguntam quando será o fim, e a primeira palavra de Jesus é um alerta: vede que ninguém vos engane. Virão falsos cristos, guerras, rumores — e ele diz que isso ainda não é o fim.",
+        "Há aflição real no texto, e há também perseverança: o evangelho será pregado em todo o mundo. Mas sobre a data ele é categórico — daquele dia e hora ninguém sabe, nem os anjos do céu. Ele também fala de muita gente que esfria, de falsos profetas e de quem perseverar até o fim.",
+        "Por isso a figura que ele usa não é de calendário, é de vigilância: o servo que o senhor encontra fazendo o que lhe foi mandado, quando chega de surpresa. Preparar-se é continuar fiel, não calcular."
+      ],
+      aplicacao: "Cada geração teve quem anunciasse a data e errasse. O texto não manda calcular: manda viver hoje como quem espera.",
+      pergunta: "Tenho me distraído com especulações em vez de viver preparado hoje?",
+      oracao: "Senhor, guarda-me do alarmismo e da preguiça. Que me encontres fazendo o que me mandaste."
     },
     "Mateus 25": {
+      tema: "A um destes",
       texto: "Três parábolas sobre estar pronto: as virgens com azeite, os talentos investidos, e as ovelhas separadas dos bodes — “quando o fizestes a um destes meus pequeninos irmãos, a mim o fizestes”.",
-      pergunta: "O que tenho feito aos “pequeninos” que Jesus diz representarem Ele mesmo?"
+      versiculo: {
+        ref: "Mateus 25:40",
+        texto: "Em verdade vos digo que, todas as vezes que fizestes a um destes menores dos meus irmãos, fizestes a mim."
+      },
+      estudo: [
+        "Três parábolas sobre estar pronto. As dez virgens: a diferença entre elas não era entusiasmo, era azeite — reserva que ninguém consegue emprestar na última hora. E a noiva demora: as dez cochilam, as dez dormem. A diferença aparece só quando o grito da meia-noite chega.",
+        "Os talentos: o servo condenado não roubou nada, apenas não arriscou. Enterrar por medo o que recebeu foi o problema. Fidelidade, ali, significa pôr em uso o que Deus deu.",
+        "E o juízo final não é decidido por discurso: fome, sede, roupa, doença, prisão. “Todas as vezes que fizestes a um destes menores dos meus irmãos, fizestes a mim.” Os dois lados se surpreendem, porque ninguém sabia a quem estava servindo."
+      ],
+      aplicacao: "O capítulo tira a espiritualidade do abstrato. Ela se mede em comida entregue, visita feita, roupa dada.",
+      pergunta: "O que tenho feito aos “pequeninos” que Jesus diz representarem Ele mesmo?",
+      oracao: "Senhor, que eu te sirva nas pessoas que puseste no meu caminho, mesmo sem reconhecer o teu rosto nelas."
     },
     "Mateus 26": {
+      tema: "Não como eu quero",
       texto: "No Getsêmani, Jesus ora suando e pedindo que o cálice passe, mas conclui: “não seja como eu quero, mas como tu queres”. Enquanto isso os discípulos dormem, Judas negocia e Pedro promete o que não cumpriria.",
-      pergunta: "Consigo terminar minhas orações com “seja feita a tua vontade”, e não a minha?"
+      versiculo: {
+        ref: "Mateus 26:39",
+        texto: "Meu Pai, se é possível, passe de mim este cálice; porém, não seja como eu quero, mas sim como tu queres."
+      },
+      estudo: [
+        "A mulher derrama o perfume caríssimo e é criticada por desperdício; Judas vende o Mestre por trinta moedas. Na mesma página, o gesto que parece exagero e o cálculo que parece bom negócio. Na ceia, ele parte o pão e dá o cálice, anunciando o sangue do novo pacto derramado por muitos para perdão de pecados.",
+        "No Getsêmani, Jesus leva três discípulos e lhes diz que sua alma está profundamente triste até a morte. Ora com o rosto em terra e pede que o cálice passe — e o pedido é sincero, não encenação.",
+        "Mas a oração não termina ali: “não seja como eu quero, mas sim como tu queres”. Enquanto isso os três dormem, Pedro promete o que não vai cumprir, e todos fogem. Ele segue sozinho, por escolha."
+      ],
+      aplicacao: "Orar não é fingir que você quer o que não quer. É dizer o que quer de verdade e, ainda assim, entregar a decisão.",
+      pergunta: "Consigo terminar minhas orações com “seja feita a tua vontade”, e não a minha?",
+      oracao: "Pai, eu te digo o que eu queria. E depois disso, que se faça a tua vontade."
     },
     "Mateus 27": {
+      tema: "O véu rasgado",
       texto: "O julgamento, a zombaria, os pregos. Do alto da cruz, o grito do Salmo 22: “Deus meu, Deus meu, por que me desamparaste?”. E o véu do templo rasgado de alto a baixo — o caminho até Deus aberto de dentro para fora.",
-      pergunta: "Tenho dimensionado o que custou o acesso a Deus que hoje tenho de graça?"
+      versiculo: {
+        ref: "Mateus 27:51",
+        texto: "E eis que o véu do Templo se rasgou em dois, de cima até embaixo, a terra tremeu, e as pedras se fenderam."
+      },
+      estudo: [
+        "O capítulo é uma sequência de gente lavando as mãos: Judas devolve as moedas e se enforca, Pilatos se declara inocente, a multidão escolhe Barrabás, os soldados brincam de rei com espinhos e caniço.",
+        "Na cruz, Jesus clama o Salmo 22: “Deus meu, Deus meu, por que me desamparaste?”. É oração — e é o salmo que termina em vitória —, mas o abandono ali é real, e Mateus não o suaviza.",
+        "Quando ele morre, o véu do Templo se rasga de alto a baixo. A cortina que separava o Santo dos Santos foi aberta de cima, do lado de Deus, não do nosso. E quem reconhece quem ele era não é um sacerdote: é um soldado romano."
+      ],
+      aplicacao: "O acesso a Deus que hoje você tem de graça foi aberto por dentro, e custou isso. Vale lembrar antes de tratá-lo como coisa banal.",
+      pergunta: "Tenho dimensionado o que custou o acesso a Deus que hoje tenho de graça?",
+      oracao: "Senhor, não me deixes acostumar com o preço da minha entrada na tua presença."
     },
     "Mateus 28": {
+      tema: "Todos os dias",
       texto: "O túmulo vazio, o anjo, o encontro com as mulheres. E a comissão final, com a promessa que fecha o evangelho: “ide, ensinai todas as nações... e eis que eu estou convosco todos os dias, até a consumação dos séculos”.",
-      pergunta: "Tenho vivido como quem sabe que Ele está comigo todos os dias, inclusive hoje?"
+      versiculo: {
+        ref: "Mateus 28:20",
+        texto: "E eis que eu estou convosco todos os dias, até o fim dos tempos."
+      },
+      estudo: [
+        "As primeiras testemunhas da ressurreição são duas mulheres, num tempo em que o testemunho delas não valia num tribunal. Quem estivesse inventando a história teria escolhido outras testemunhas.",
+        "O anjo diz o que não adianta procurar: ele não está aqui. Os guardas são subornados para contar outra versão, e Mateus registra isso sem medo. E, no monte, “alguns duvidaram” — está no texto, ao lado dos que adoraram. Elas correm com medo e alegria ao mesmo tempo, e no caminho o próprio Jesus as encontra.",
+        "A ordem final é curta: ide, fazei discípulos, batizai, ensinai. E a promessa que fecha o evangelho responde ao nome do primeiro capítulo, Emanuel: “eis que eu estou convosco todos os dias, até o fim dos tempos”."
+      ],
+      aplicacao: "O livro começa com “Deus conosco” e termina com “estou convosco”. O que está no meio é o que ele fez para que isso fosse possível.",
+      pergunta: "Tenho vivido como quem sabe que Ele está comigo todos os dias, inclusive hoje?",
+      oracao: "Senhor, obrigado por estares comigo hoje, inclusive agora. Que eu viva como quem sabe disso."
     },
     "Marcos 1": {
       texto: "O evangelho mais rápido começa sem genealogia e sem infância: João batiza, Jesus é batizado, tentado, e já chama discípulos. A palavra “logo” aparece o tempo todo — urgência de quem tem uma missão a cumprir.",
