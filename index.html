@@ -1746,12 +1746,26 @@
     .rtNum{font-family:var(--serif);font-size:clamp(54px,15vw,72px);line-height:1}
     .rtTitulo{font-size:clamp(30px,8vw,38px)}
     #rtCartao{background:#3b2a5c}
-    #rtVoltar{width:48px;height:48px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:22px}
-    #rtContinuar{flex:1;height:48px;border:0;background:#fff;color:#17130F;font-size:15px}
-    #rtVoltar:hover,#rtVoltar:focus{background:rgba(255,255,255,.12);color:#fff}
-    #rtContinuar:hover,#rtContinuar:focus{background:#fff;color:#17130F;opacity:.9}
+    #retro{z-index:2660}
+    #rtVoltar,#anVoltar{width:48px;height:48px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:22px}
+    #rtContinuar,#anContinuar{flex:1;height:48px;border:0;background:#fff;color:#17130F;font-size:15px}
+    #rtVoltar:hover,#rtVoltar:focus,#anVoltar:hover,#anVoltar:focus{background:rgba(255,255,255,.12);color:#fff}
+    #rtContinuar:hover,#rtContinuar:focus,#anContinuar:hover,#anContinuar:focus{background:#fff;color:#17130F;opacity:.9}
     .rtOutro{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
     .rtOutro:hover,.rtOutro:focus{background:rgba(255,255,255,.22);color:#fff}
+
+    /* ── Novo ano na Palavra ── */
+    .anConvite{background:#1F4A3A}
+    .anNums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .anNums div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.35;opacity:.95}
+    .anNums b{font-family:var(--serif);font-weight:500;font-size:clamp(34px,10vw,44px);line-height:1}
+    .anOpcoes{display:flex;flex-direction:column;gap:8px}
+    .anOpcoes small{font-size:12px;font-weight:600;opacity:.8;margin-top:4px}
+    .anOp{appearance:none;text-align:left;width:100%;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;padding:10px 14px;font-family:var(--ui);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+    .anOp b{font-size:14.5px;font-weight:600}
+    .anOp span{font-size:12.5px;line-height:1.4;opacity:.85;font-weight:400}
+    .anOp:hover,.anOp:focus{background:rgba(255,255,255,.16);color:#fff}
+    .anOp[aria-checked="true"]{background:#fff;color:#17130F;border-color:#fff}
 
     /* ── Desafio de Natal ── */
     .desafioConvite{background:#1F2A44;color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
@@ -1890,6 +1904,19 @@
       <div class="moPe">
         <button type="button" id="rtVoltar" aria-label="Cartão anterior">‹</button>
         <button type="button" id="rtContinuar">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Novo ano na Palavra (janeiro) -->
+  <div class="momento" id="anoNovo" aria-hidden="true" role="dialog" aria-label="Novo ano na Palavra">
+    <div class="moCartao" id="anCartao">
+      <div class="moBarra" id="anBarra"></div>
+      <div class="moTopo"><span>Novo ano na Palavra</span><button type="button" id="anFechar" aria-label="Fechar">✕</button></div>
+      <div class="moCorpo" id="anCorpo"></div>
+      <div class="moPe">
+        <button type="button" id="anVoltar" aria-label="Cartão anterior">‹</button>
+        <button type="button" id="anContinuar">Continuar</button>
       </div>
     </div>
   </div>
@@ -2367,6 +2394,7 @@
         </section>
 
         <section class="hojeCard" aria-label="Leitura de hoje">
+          <div class="desafioConvite anConvite" id="anConvite" hidden></div>
           <div class="desafioConvite retroConvite" id="retroConvite" hidden></div>
           <div class="desafioConvite" id="desafioConvite" hidden></div>
           <div class="hojeCardTop">
@@ -2918,7 +2946,8 @@
     const descansos = [], semanasUsadas = new Set();
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     if (!state.days?.[ymd(d)]?.done) d.setDate(d.getDate() - 1);
-    while (inPlan(d, state)){
+    // vai até a 2ª falta da mesma semana, mesmo que passe do início do plano: plano novo não zera a sequência
+    while (true){
       const key = ymd(d);
       if (state.days?.[key]?.done){ streak++; maisAntigoLido = key; }
       else {
@@ -3652,6 +3681,7 @@ function updateLateUI(state){
     const temAbas = ativosExtra.length > 0 || comNatal;
     desafioConviteHtml(state, today);
     retroConviteHtml(state, today);
+    anoNovoConviteHtml(state, today);
     document.getElementById("hojeTitulo").hidden = temAbas;
     chave.hidden = !temAbas;
     if (temAbas){
@@ -4252,6 +4282,8 @@ function updateLateUI(state){
         if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       });
     }
+    // internet lenta: a aba Plano chega antes da Hoje e o navegador "gruda" nela; o app sempre abre em Hoje
+    if (window.innerWidth <= 520) grid.scrollTo({ left: 0, behavior: "instant" });
     grid.addEventListener("scroll", () => window.requestAnimationFrame(marcar), { passive:true });
     window.addEventListener("resize", marcar);
     marcar();
@@ -4885,7 +4917,7 @@ b.addEventListener("click", ()=>{
     let ref = "", trecho = "";
     try {
       const st = ensureStateDefaults(loadState());
-      const plan = buildPlan(st);
+      const plan = buildPlanForYear(st);
       const p = plan[todayKeyNow()];
       const primeira = p?.guidedList?.[0];
       if (primeira && typeof DEVOTIONALS !== "undefined"){
@@ -4902,6 +4934,15 @@ b.addEventListener("click", ()=>{
       trecho = "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.";
     }
 
+    // janeiro: enquanto a pessoa não passou pelo "Novo ano na Palavra", a abertura leva a ele
+    let anoNovo = false;
+    try { anoNovo = anoNovoAberto(ensureStateDefaults(loadState()), new Date()); } catch(_){}
+    if (anoNovo){
+      ref = `Bem-vindo a ${new Date().getFullYear()}`;
+      trecho = "Um novo ano na Palavra começa aqui.";
+      document.getElementById("openingBtn").textContent = "Abrir meu novo ano";
+    }
+
     document.getElementById("openingRef").textContent = ref;
     document.getElementById("openingText").textContent = trecho;
     el.classList.add("show");
@@ -4915,7 +4956,7 @@ b.addEventListener("click", ()=>{
         el.setAttribute("aria-hidden","true");
       }, 450);
     }
-    document.getElementById("openingBtn").addEventListener("click", () => { entrar(); abrirMomento(); });
+    document.getElementById("openingBtn").addEventListener("click", () => { entrar(); if (anoNovo) abrirAnoNovo(); else abrirMomento(); });
     document.getElementById("openingPular")?.addEventListener("click", entrar);
     el.addEventListener("click", (e)=>{ if (e.target === el) entrar(); });
   })();
@@ -5185,10 +5226,7 @@ b.addEventListener("click", ()=>{
     const refs = new Set();
     let plano = {};
     try { plano = buildPlanForYear(st); } catch(_){}
-    Object.keys(st.days || {}).filter(k => k.startsWith(pre)).forEach(k => {
-      (st.days[k].lidos || []).forEach(r => refs.add(r));
-      if (st.days[k].done) (plano[k]?.guidedList || []).forEach(it => refs.add(`${it.book} ${it.chapter}`));
-    });
+    Object.keys(st.days || {}).filter(k => k.startsWith(pre)).forEach(k => refsDoDia(st, k, plano).forEach(r => refs.add(r)));
     (st.planosExtras || []).filter(pl => !pl.apagado && String(pl.inicio || "").startsWith(pre)).forEach(pl => (pl.lidos || []).forEach(r => refs.add(r)));
     const natal = st.desafios?.[`natal${ano}`];
     (natal?.lidos || []).forEach(i => { const p = DESAFIO_NATAL[i]; if (p) refs.add(`${p.book} ${p.chapter}`); });
@@ -5314,7 +5352,7 @@ b.addEventListener("click", ()=>{
     const box = document.getElementById("retroConvite");
     if (!box) return;
     const ano = retroAnoDe(hoje);
-    const mostrar = retroConviteAberto(hoje) && st.ui?.retroDispensado !== ano;
+    const mostrar = retroConviteAberto(hoje) && st.ui?.retroDispensado !== ano && !anoNovoAberto(st, hoje);   // um convite por vez
     box.hidden = !mostrar;
     if (!mostrar){ box.innerHTML = ""; return; }
     box.innerHTML = `<div class="dnKicker">Retrospectiva</div><div class="dnTitulo">Seu ${ano} na Bíblia</div>
@@ -5344,6 +5382,135 @@ b.addEventListener("click", ()=>{
     const t = document.getElementById("ajRetroTit");
     if (t) t.textContent = `Seu ${retroAnoDe(new Date())} na Bíblia`;
   })();
+
+  // ══ NOVO ANO NA PALAVRA (1 a 31 de janeiro) ══
+  // Cartões: boas-vindas → resumo do ano que passou → plano deste ano → ler junto.
+  // A escolha fica em state.anoNovo = { ano, plano } e vale para a conta toda.
+  let anI = 0, anCartoes = [], anEscolha = "manter";
+  function anoNovoAberto(st, hoje){
+    const ano = hoje.getFullYear();
+    return hoje.getMonth() === 0 && st.anoNovo?.ano !== ano && st.ui?.anoNovoDispensado !== ano
+      && ymd(planStartDate(st)) < `${ano}-01-01`;      // quem começou o plano já neste ano não precisa
+  }
+  // Início do plano novo: hoje. Quem já leu algo neste janeiro pelo calendário segue contando de 1º de janeiro.
+  function anoNovoInicio(st, hoje){
+    const jan1 = `${hoje.getFullYear()}-01-01`, hj = ymd(hoje);
+    const jaLeu = Object.keys(st.days || {}).some(k => k >= jan1 && k <= hj && st.days[k]?.done);
+    return (st.planAncora === "calendario" && jaLeu) ? jan1 : hj;
+  }
+  function anoNovoLeitura(st, hoje, escolha){
+    const blocos = escolha === "manter"
+      ? buildPlanForYear(st)[ymd(hoje)]?.blocks
+      : sequenciaDoPlano(escolha)[daysBetween(parseYMD(anoNovoInicio(st, hoje)), parseYMD(ymd(hoje)))]?.blocks;
+    return (blocos || []).filter(b => !b.concluida && b.list?.length).map(b => b.text).join(" · ") || "—";
+  }
+  function anoNovoAplicar(){
+    const st = ensureStateDefaults(loadState());
+    const hoje = new Date();
+    if (anEscolha !== "manter"){
+      // congela o que já foi lido: cada dia guarda os próprios capítulos, para o plano novo não reescrever o passado
+      const plano = buildPlanForYear(st);
+      Object.keys(st.days).filter(k => st.days[k]?.done).forEach(k => {
+        const refs = refsDoDia(st, k, plano);
+        if (refs.length){ st.days[k].lidos = refs; st.days[k].fix = true; }
+      });
+      st.planStart = anoNovoInicio(st, hoje);
+      st.planAncora = "genesis";                        // dia 1 = data de início
+      st.planMode = anEscolha;
+      st.guided = {};
+      st.ui = st.ui || {}; st.ui.openMonth = null; st.ui.selectedDay = null;
+    }
+    st.anoNovo = { ano: hoje.getFullYear(), plano: anEscolha };
+    saveState(st);
+    const sel = document.getElementById("planMode");
+    if (sel) sel.value = st.planMode;
+    renderAll();
+  }
+  function anoNovoDesenhar(){
+    const st = ensureStateDefaults(loadState()), hoje = new Date(), ano = hoje.getFullYear();
+    const id = anCartoes[anI], corpo = document.getElementById("anCorpo");
+    const feito = st.anoNovo?.ano === ano;
+    document.getElementById("anCartao").style.background = { abre: "linear-gradient(160deg,#2C6A55,#0f2a21)", resumo: "linear-gradient(160deg,#3b2a5c,#141026)", plano: "linear-gradient(160deg,#2f5d73,#142a35)", junto: "linear-gradient(160deg,#8a5a3c,#3d2216)" }[id];
+    document.getElementById("anBarra").innerHTML = anCartoes.map((_, k) => `<i class="${k <= anI ? "on" : ""}"></i>`).join("");
+    document.getElementById("anVoltar").style.visibility = anI === 0 ? "hidden" : "";
+    document.getElementById("anContinuar").textContent = id === "junto" ? "Ir para a leitura de hoje" : (id === "plano" && !feito ? "Confirmar" : "Continuar");
+    if (id === "abre"){
+      const nome = window.lerBibliaNome;
+      corpo.innerHTML = `<div class="moRef">${nome ? `${escapeHtml(nome)}, bem-vindo a ${ano}` : `Bem-vindo a ${ano}`}</div><div class="moGrande rtTitulo">Novo ano<br>na Palavra</div>
+        <div class="moGrande moMedio">“Ensina-nos a contar nossos dias de tal maneira que alcancemos um coração sábio.”</div><div class="moTxt">Salmos 90:12</div>`;
+    }
+    if (id === "resumo"){
+      const d = retroCalcular(st, ano - 1);
+      corpo.innerHTML = `<div class="moRef">Seu ${ano - 1}</div><div class="moGrande">O caminho até aqui</div>
+        <div class="anNums"><div><b>${fmtN(d.dias)}</b>${d.dias === 1 ? "dia de leitura" : "dias de leitura"}</div><div><b>${fmtN(d.capitulos)}</b>${d.capitulos === 1 ? "capítulo" : "capítulos"}</div><div><b>${fmtN(d.recorde)}</b>${d.recorde === 1 ? "dia seguido" : "dias seguidos"}</div></div>
+        <button type="button" class="moBtn rtOutro" id="anRetro">Ver a retrospectiva</button>`;
+      document.getElementById("anRetro").addEventListener("click", () => abrirRetro(ano - 1));
+    }
+    if (id === "plano"){
+      if (feito){
+        corpo.innerHTML = `<div class="moRef">Seu plano em ${ano}</div><div class="moGrande">${escapeHtml(modeLabel(st.planMode))}</div>
+          <div class="moTxt">De ${fmtBR(planStartDate(st))} a ${fmtBR(planEndDate(st))}.<br>Hoje: ${escapeHtml(anoNovoLeitura(st, hoje, "manter"))}</div>`;
+      } else {
+        const op = (v, tit, sub) => `<button type="button" class="anOp" role="radio" data-v="${v}" aria-checked="${anEscolha === v}"><b>${escapeHtml(tit)}</b><span>${escapeHtml(sub)}</span></button>`;
+        corpo.innerHTML = `<div class="moGrande">Como você quer ler em ${ano}?</div>
+          <div class="anOpcoes" role="radiogroup" aria-label="Plano de ${ano}">
+            ${op("manter", "Continuar meu plano", `Nada muda. Hoje: ${anoNovoLeitura(st, hoje, "manter")}`)}
+            <small>Ou começar um plano novo de 365 dias</small>
+            ${["gospel_history_psalms", "parallel", "wisdom_letters_ot"].map(m => op(m, modeLabel(m), `Hoje: ${anoNovoLeitura(st, hoje, m)}`)).join("")}
+          </div>
+          ${anEscolha === "manter" ? "" : `<div class="moTxt moPeq">A contagem volta para 0 de 365. Sua sequência, capítulos lidos e destaques continuam. O calendário passa a começar em ${fmtBR(parseYMD(anoNovoInicio(st, hoje)))}.</div>`}`;
+        corpo.querySelectorAll(".anOp").forEach(b => b.addEventListener("click", () => {
+          anEscolha = b.dataset.v; anoNovoDesenhar();
+          corpo.querySelector('.anOp[aria-checked="true"]')?.focus({ preventScroll: true });
+        }));
+      }
+    }
+    if (id === "junto"){
+      const temGrupo = !!document.querySelector("#ajJuntoLista [data-g]");
+      const logado = !!window.lerBibliaConta?.logado;
+      corpo.innerHTML = `<div class="moRef">Ler junto</div><div class="moGrande">${temGrupo ? "Você já lê com alguém. Chame mais uma pessoa para este ano." : "Fica mais fácil continuar quando alguém lê com você."}</div>
+        <div class="moTxt">Cada um segue o próprio plano e vê se o outro leu hoje. O diário continua só seu.${logado ? "" : "<br>Para convidar, entre com sua conta Google em Ajustes."}</div>
+        <button type="button" class="moBtn" id="anJunto">${logado ? "Convidar alguém" : "Ir para Ajustes"}</button>`;
+      document.getElementById("anJunto").addEventListener("click", () => {
+        fecharAnoNovo();
+        document.querySelector('#tabBar .tabBtn[data-alvo="Ajustes"]')?.click();
+        if (logado) setTimeout(() => document.getElementById("ajJuntoGrupo")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 600);
+      });
+    }
+  }
+  function anoNovoIr(passo){
+    if (passo > 0 && anCartoes[anI] === "plano" && ensureStateDefaults(loadState()).anoNovo?.ano !== new Date().getFullYear()) anoNovoAplicar();
+    if (anI + passo >= anCartoes.length){ fecharAnoNovo(); return; }
+    anI = Math.max(0, anI + passo); anoNovoDesenhar();
+  }
+  function abrirAnoNovo(){
+    const st = ensureStateDefaults(loadState()), ano = new Date().getFullYear();
+    const leuAntes = Object.keys(st.days).some(k => k.startsWith(`${ano - 1}-`) && st.days[k]?.done);
+    anCartoes = leuAntes ? ["abre", "resumo", "plano", "junto"] : ["abre", "plano", "junto"];
+    anI = 0; anEscolha = "manter";
+    const el = document.getElementById("anoNovo");
+    el.classList.add("show"); el.setAttribute("aria-hidden", "false");
+    anoNovoDesenhar();
+  }
+  function fecharAnoNovo(){ const el = document.getElementById("anoNovo"); el.classList.remove("show"); el.setAttribute("aria-hidden", "true"); }
+  function anoNovoConviteHtml(st, hoje){
+    const box = document.getElementById("anConvite");
+    if (!box) return;
+    box.hidden = !anoNovoAberto(st, hoje);
+    if (box.hidden){ box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="dnKicker">${hoje.getFullYear()}</div><div class="dnTitulo">Novo ano na Palavra</div>
+      <div class="dnAcoes"><button type="button" class="dnBtn" id="anVer">Abrir</button><button type="button" class="dnAgoraNao" id="anAgoraNao">Agora não</button></div>`;
+    document.getElementById("anVer").addEventListener("click", abrirAnoNovo);
+    document.getElementById("anAgoraNao").addEventListener("click", () => {
+      const s2 = ensureStateDefaults(loadState()); s2.ui = s2.ui || {}; s2.ui.anoNovoDispensado = hoje.getFullYear(); saveState(s2); redesenharHoje();
+    });
+  }
+  document.getElementById("anFechar")?.addEventListener("click", fecharAnoNovo);
+  document.getElementById("anVoltar")?.addEventListener("click", () => anoNovoIr(-1));
+  document.getElementById("anContinuar")?.addEventListener("click", () => anoNovoIr(1));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("anoNovo")?.classList.contains("show") && !document.getElementById("retro")?.classList.contains("show")) fecharAnoNovo();
+  });
 
   // ── MODO LEITURA: esconde tudo que não é o texto bíblico ──
   (function initZenMode(){
@@ -6482,6 +6649,24 @@ function closeReader(){
     return { book: ref.slice(0, i), chapter: Number(ref.slice(i + 1)) };
   }
   let mapaCache = null;
+  // Capítulos que um dia marcado representa. Três casos:
+  //  • dia congelado (d.fix): a pessoa trocou de plano depois; valem os capítulos anotados no próprio dia
+  //  • antes de 25/11/2026: o plano era fixo em 1º de janeiro para todo mundo, e a data está fora da janela atual
+  //  • os demais: a leitura daquela data no plano atual
+  const FIM_PLANO_FIXO = "2026-11-25";
+  function refsDoDia(st, k, plano){
+    const d = st.days?.[k];
+    if (!d) return [];
+    const lidos = d.lidos || [];
+    if (!d.done || (d.fix && lidos.length)) return lidos;
+    let lista = plano[k]?.guidedList;
+    if (!lista && k < FIM_PLANO_FIXO){
+      const data = parseYMD(k);
+      lista = sequenciaDoPlano(st.planMode)[Math.min(daysBetween(new Date(data.getFullYear(), 0, 1), data), 364)]?.guidedList;
+    }
+    return [...new Set([...lidos, ...(lista || []).map(refCap)])];
+  }
+
   function mapaLeitura(st){
     const assin = JSON.stringify([Object.entries(st.days || {}).map(([k, d]) => [k, !!d.done, (d.lidos || []).length]), (st.planosExtras || []).map(p => [p.id, (p.lidos || []).length, !!p.apagado]), st.planMode, st.version, st.planStart, st.planAncora]);
     if (mapaCache && mapaCache.assin === assin) return mapaCache;
@@ -6494,10 +6679,7 @@ function closeReader(){
     };
     try {
       const plano = buildPlanForYear(st);
-      for (const [k, d] of Object.entries(st.days || {})){
-        if (d?.done) for (const it of (plano[k]?.guidedList || [])) juntarRef(refCap(it));
-        for (const ref of (d?.lidos || [])) juntarRef(ref);
-      }
+      for (const k of Object.keys(st.days || {})) for (const ref of refsDoDia(st, k, plano)) juntarRef(ref);
     } catch(e){}
     for (const pl of (st.planosExtras || [])) if (!pl?.apagado) for (const ref of (pl.lidos || [])) juntarRef(ref);
     mapaCache = { assin, porLivro };
@@ -7444,6 +7626,14 @@ function closeReader(){
     // A data de início é da CONTA (dia do 1º login), nunca a do aparelho
     out.planStart = nuvem.planStart || local.planStart;
     out.planAncora = nuvem.planAncora || local.planAncora;
+    // Novo ano: vale a escolha mais recente, com o plano, o início e o ponto da leitura que vieram com ela
+    const anoL = local.anoNovo?.ano || 0, anoN = nuvem.anoNovo?.ano || 0;
+    if (anoL !== anoN){
+      const dono = anoL > anoN ? local : nuvem;
+      out.anoNovo = dono.anoNovo; out.planMode = dono.planMode;
+      out.planStart = dono.planStart || out.planStart; out.planAncora = dono.planAncora || out.planAncora;
+      out.guided = { ...(dono.guided || {}) };
+    }
 
     const lr = local.reader || {}, rr = nuvem.reader || {};
     const reader = { ...rr, ...lr };
