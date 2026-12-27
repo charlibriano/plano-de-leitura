@@ -5,8 +5,8 @@
 // • textos da Bíblia (./biblia/*.json) e ícones: não mudam; usa o guardado e só baixa o que falta
 // • fontes do Google: guardadas depois do primeiro uso
 // • Firebase/login e qualquer outro site: não passa por aqui
-const VERSAO = "lerbiblia-v1";
-const APP = ["/", "/index.html", "/devocionais.js", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
+const VERSAO = "lerbiblia-v2";
+const APP = ["/", "/index.html", "/devocionais.js", "/cenas.js", "/visual.css", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(APP)).then(() => self.skipWaiting()));

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Ler Bíblia — plano de leitura</title>
   <meta name="description" content="Seu plano de leitura bíblica, simples e organizado. Acompanhe o capítulo de hoje, marque o progresso e recupere os dias em atraso." />
-  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="theme-color" content="#0F0E38" />
 
   <!-- Identidade: livro aberto com marcador de página -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF8F5'/%3E%3Cpath d='M10 16c7-3 14-3 21 1v33c-7-4-14-4-21-1z' fill='%23FFFFFF' stroke='%2317130F' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M54 16c-7-3-14-3-21 1v33c7-4 14-4 21-1z' fill='%23FFFFFF' stroke='%2317130F' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 17v33' stroke='%2317130F' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M42 12v22l-5-5-5 5V12z' fill='%23B8332C'/%3E%3C/svg%3E" />
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&amp;display=swap" rel="stylesheet" />
   <script>
     (function(){
       try{
@@ -1879,9 +1879,12 @@
     .readerModal.zen .verseNum{opacity:.32;font-size:.72em}
     #readerZenBtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
+  <!-- Visual "a leitura acende o dia": cores, letras e telas. Vem depois do estilo base. -->
+  <link rel="stylesheet" href="visual.css" />
 
 </head>
 <body>
+  <div id="cenaFundo" aria-hidden="true"></div>
 
   <!-- Leitor bíblico interno (texto via API) -->
   <!-- Abertura: só o essencial antes da tela funcional -->
@@ -2049,7 +2052,7 @@
       </div>
       <div class="chips">
         <span class="syncWrap">
-          <button class="chip" id="syncChip" type="button" title="Progresso salvo só neste aparelho">Salvo neste aparelho</button>
+          <button class="chip" id="syncChip" type="button" title="Progresso salvo só neste aparelho"><span class="longo">Salvo neste aparelho</span><span class="curto">Local</span></button>
           <span class="syncPanel" id="syncPanel" role="dialog" aria-label="Sincronização">
             <span id="syncInfo">—</span>
             <span class="syncErr" id="syncErr"></span>
@@ -2061,6 +2064,7 @@
         </span>
         <span class="chip" id="chipPlan">Plano: —</span>
         <span class="chip danger" id="chipLate" style="display:none;">Atraso: —</span>
+        <button class="topoSeq" id="topoSeq" type="button" aria-label="Sequência"></button>
         <button class="themeBtn" id="themeBtn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">◐</button>
       </div>
     </div>
@@ -2247,6 +2251,17 @@
       <!-- Visual novo (celular): aba Plano. A lâmpada usa a mesma lógica de sempre. -->
       <div class="planosBarra" id="planosBarra" role="tablist" aria-label="Meus planos"></div>
       <div class="planoM" id="planoM">
+        <div class="camSeg" id="camSeg" role="group" aria-label="Ver caminho ou calendário">
+          <button type="button" data-v="mapa">Caminho</button><button type="button" data-v="cal">Calendário</button>
+        </div>
+        <section class="camMapa" id="camMapa" aria-label="Caminho pela história bíblica">
+          <div class="camTopo">
+            <button type="button" class="planoSeta" id="camAnt" aria-label="Lugares anteriores">‹</button>
+            <div><h3 id="camTit">—</h3><p id="camSub"></p></div>
+            <button type="button" class="planoSeta" id="camProx" aria-label="Próximos lugares">›</button>
+          </div>
+          <svg id="camSvg" viewBox="0 25 390 415" preserveAspectRatio="xMidYMid meet"></svg>
+        </section>
         <div class="planoTiles">
           <div class="planoTile"><b id="planoLidos">0<small>/365</small></b><span id="planoDatas">Dias lidos</span></div>
           <div class="planoTile"><b id="planoSeq">0</b><span id="planoSeqSub">Seguidos</span></div>
@@ -2353,20 +2368,6 @@
       <!-- Visual novo (celular). Os botões reaproveitam as funções de sempre. -->
       <div class="hojeM" id="hojeM">
         <section class="hojeHero" id="hojeHero" aria-label="Devocional de hoje">
-          <svg id="hojeCena" viewBox="0 0 358 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="hjCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D3A0"/><stop offset=".55" stop-color="#E8996A"/><stop offset="1" stop-color="#B9583F"/></linearGradient>
-              <radialGradient id="hjSol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".55" stop-color="#FFE2A8"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
-              <linearGradient id="hjVeu" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#1E120C" stop-opacity="0"/><stop offset=".5" stop-color="#1E120C" stop-opacity=".38"/><stop offset="1" stop-color="#1E120C" stop-opacity=".88"/></linearGradient>
-            </defs>
-            <rect width="358" height="236" fill="url(#hjCeu)"/>
-            <circle cx="300" cy="58" r="64" fill="url(#hjSol)"/>
-            <circle cx="300" cy="58" r="20" fill="#FFF6DE"/>
-            <path d="M0 150 C60 120 120 132 180 140 C240 148 300 118 358 126 L358 236 L0 236 Z" fill="#A9573D"/>
-            <path d="M0 172 C70 150 140 168 210 160 C270 153 320 164 358 158 L358 236 L0 236 Z" fill="#7A3B29"/>
-            <path d="M0 196 C80 182 150 198 230 188 C290 181 330 190 358 186 L358 236 L0 236 Z" fill="#4F2719"/>
-            <rect width="358" height="236" fill="url(#hjVeu)"/>
-          </svg>
           <div class="hojeHeroIn">
             <div class="hojeTopo">
               <span class="hojeKicker" id="hojeKicker">Devocional de hoje</span>
@@ -2376,6 +2377,7 @@
               </button>
             </div>
             <div style="display:flex;flex-direction:column;gap:10px">
+              <h2 class="hojeTema" id="hojeTema"></h2>
               <p class="hojeFrase" id="hojeFrase"></p>
               <p class="hojePergunta" id="hojePergunta"></p>
               <div class="hojeEstudo devoEstudo" id="hojeEstudo" hidden></div>
@@ -2571,8 +2573,8 @@
 <nav class="tabBar" id="tabBar" aria-label="Navegação">
   <button type="button" class="tabBtn on" data-alvo="Hoje" aria-label="Hoje">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</button>
-  <button type="button" class="tabBtn" data-alvo="Progresso" aria-label="Plano">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plano</button>
+  <button type="button" class="tabBtn" data-alvo="Progresso" aria-label="Caminho">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c8 0 11-3 11-6s-11-3-11-6 4-5 7-5"/><path d="M14 2v5l4-2.5z"/></svg>Caminho</button>
   <button type="button" class="tabBtn" data-alvo="Biblia" aria-label="Bíblia">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 7.5 4 12 6c4.5-2 7.5-2 10-.5V19c-2.5-1.5-5.5-1.5-10 .5-4.5-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>Bíblia</button>
   <button type="button" class="tabBtn" data-alvo="Temas" aria-label="Temas">
@@ -2591,6 +2593,7 @@
   </div>
 
 <script src="devocionais.js"></script>
+<script src="cenas.js"></script>
 <script>
   // Desafio de Natal: dados no começo do script (a tela Hoje é desenhada antes do resto carregar)
   const DESAFIO_NATAL = [
@@ -3465,7 +3468,7 @@ function updateLateUI(state){
   // Só monta a apresentação. As ações chamam as mesmas funções de
   // sempre (openGuidedAtIndex, openCatchUpPack, finishTodayReading,
   // diário), então leitor, pacote de atraso e sincronização seguem iguais.
-  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const SVG_CHECK = '<svg class="fogoIc" viewBox="0 0 22 27" aria-hidden="true"><path class="fora" d="M11 1c2 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-13z"/><path class="dentro" d="M11 13c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z"/></svg>';
   let hojeAcaoCta = null;
   let devoNav = null;   // devocional escolhido no Anterior/Próximo (null = o de hoje)
 
@@ -3492,139 +3495,35 @@ function updateLateUI(state){
     return out;
   }
 
-
-  // ── Cenas do cartão do devocional: uma por dia, em ciclo de 7 ──
-  // Escolhida pela DATA (igual no celular e no computador, não muda ao recarregar).
-  // Todas terminam no mesmo véu escuro embaixo, para o texto branco ficar legível.
-  const VEU_CENA = `<linearGradient id="hjVeu" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" stop-color="#1E120C" stop-opacity=".05"/><stop offset=".38" stop-color="#1E120C" stop-opacity=".42"/><stop offset=".7" stop-color="#1E120C" stop-opacity=".66"/><stop offset="1" stop-color="#1E120C" stop-opacity=".9"/></linearGradient>`;
-  const SOL = (id, a, b) => `<radialGradient id="${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`;
-  const CEU = (id, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
-  const FUNDO = (p, cx, cy, r) => `<defs>${CEU("cc", p.ceu)}${SOL("cs", p.sol[0], p.sol[1])}${VEU_CENA}</defs>
-     <rect width="358" height="236" fill="url(#cc)"/>` + (r ? `<circle cx="${cx}" cy="${cy}" r="${r*3}" fill="url(#cs)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${p.sol[0]}"/>` : "");
-  const CHAO = (cor) => `<path d="M0 198 C90 188 170 202 250 192 C300 187 330 192 358 190 L358 236 L0 236 Z" fill="${cor}"/>`;
-
-  // Cada cena tem um desenho e duas luzes (dia claro e entardecer): 15 × 2 = 30 imagens.
-  const CENAS = [
-    { nome: "colinas", luz: [
-        { ceu:["#F3D3A0","#E8996A","#B9583F"], sol:["#FFF6DE","#FFE2A8"], t:["#A9573D","#7A3B29","#4F2719"] },
-        { ceu:["#F4E6C8","#E7C99B","#C99A6B"], sol:["#FFFBEE","#FFEFC8"], t:["#B98A5A","#8E6440","#5A3E26"] } ],
-      d: p => FUNDO(p,300,58,20) + `<path d="M0 150 C60 120 120 132 180 140 C240 148 300 118 358 126 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M0 172 C70 150 140 168 210 160 C270 153 320 164 358 158 L358 236 L0 236 Z" fill="${p.t[1]}"/>` + CHAO(p.t[2]) },
-    { nome: "mar", luz: [
-        { ceu:["#F6C9A8","#D98E8E","#7E6A9A"], sol:["#FFF3DA","#FFC98A"], t:["#4F5F8E","#6E79A6","#2E3557"], b:"#FFE2B0" },
-        { ceu:["#D8ECF5","#B4D6E8","#8EBFD8"], sol:["#FFFFFF","#FFF4D0"], t:["#3E7FA8","#62A0C4","#24506E"], b:"#FFFFFF" } ],
-      d: p => FUNDO(p,96,112,22) + `<rect y="122" width="358" height="114" fill="${p.t[0]}"/><rect y="122" width="358" height="10" fill="${p.t[1]}" opacity=".7"/>
-         <path d="M70 136h52M78 146h36M86 156h20M60 168h70" stroke="${p.b}" stroke-width="3" stroke-linecap="round" opacity=".7"/>` + CHAO(p.t[2]) },
-    { nome: "montanhas", luz: [
-        { ceu:["#DCE8F0","#B9CCDD","#8FA7C0"], sol:["#FFFDF5","#F4F1E6"], t:["#7F95B3","#5B7193","#34465F"] },
-        { ceu:["#F0D6C8","#D7AFA8","#9C8299"], sol:["#FFF2E0","#F8D3B0"], t:["#8D7590","#665472","#3A2F45"] } ],
-      d: p => FUNDO(p,250,70,16) + `<path d="M0 140 L60 86 L104 122 L160 70 L226 128 L282 92 L358 136 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M0 166 L74 124 L132 154 L198 112 L262 158 L318 130 L358 150 L358 236 L0 236 Z" fill="${p.t[1]}"/>
-         <rect y="150" width="358" height="22" fill="#F2F4F6" opacity=".3"/>` + CHAO(p.t[2]) },
-    { nome: "trigo", luz: [
-        { ceu:["#F7E3B5","#EFC88A","#D9A15E"], sol:["#FFF8E6","#FFE4A6"], t:["#D9A048","#BC8136","#7A4E1E"] },
-        { ceu:["#DDEBF2","#E9E3C8","#E8C98E"], sol:["#FFFFFF","#FFF0C4"], t:["#E2B65A","#C79642","#80592A"] } ],
-      d: p => FUNDO(p,182,96,24) + `<path d="M0 138 C80 126 150 134 220 128 C280 123 320 128 358 126 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M0 164 C90 152 170 166 250 156 C300 150 330 156 358 154 L358 236 L0 236 Z" fill="${p.t[1]}"/>
-         <g stroke="#8E5D22" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M30 180v-16M44 184v-20M58 178v-14M300 182v-18M314 186v-22M328 180v-16"/></g>` + CHAO(p.t[2]) },
-    { nome: "noite", luz: [
-        { ceu:["#1C2A4A","#2D3C63","#4B4A72"], sol:["#FFF3D6","#FFF3D6"], t:["#2A2F52","#171B33","#24335A"] },
-        { ceu:["#0F1F3A","#1E3558","#2F5378"], sol:["#F4F8FF","#F4F8FF"], t:["#1E3A52","#0F2134","#1E3558"] } ],
-      d: p => `<defs>${CEU("cc", p.ceu)}${VEU_CENA}</defs><rect width="358" height="236" fill="url(#cc)"/>
-         <g fill="#FFF6DE"><circle cx="40" cy="30" r="1.4"/><circle cx="92" cy="54" r="1"/><circle cx="140" cy="22" r="1.6"/><circle cx="188" cy="60" r="1"/><circle cx="214" cy="26" r="1.2"/><circle cx="66" cy="88" r="1"/><circle cx="160" cy="96" r="1.2"/><circle cx="330" cy="92" r="1"/><circle cx="20" cy="70" r="1.2"/><circle cx="118" cy="70" r="1"/><circle cx="250" cy="20" r="1.1"/></g>
-         <circle cx="286" cy="52" r="22" fill="${p.sol[0]}"/><circle cx="296" cy="46" r="20" fill="${p.t[2]}"/>
-         <path d="M0 160 C70 136 140 152 210 142 C270 134 320 148 358 140 L358 236 L0 236 Z" fill="${p.t[0]}"/>` + CHAO(p.t[1]) },
-    { nome: "lago", luz: [
-        { ceu:["#E9F0E6","#BFD8D2","#8FBFBE"], sol:["#FFFDF2","#F6F3DF"], t:["#7FA38E","#5E9A9C","#2F5355"], b:"#CDE6E1" },
-        { ceu:["#F6D9B8","#E3A98E","#9D7E92"], sol:["#FFF2DC","#FFCF9E"], t:["#7C6A63","#8A6F86","#3E3241"], b:"#FFD9B0" } ],
-      d: p => FUNDO(p,84,64,15) + `<path d="M0 118 C60 96 130 110 190 100 C250 90 310 104 358 98 L358 132 L0 132 Z" fill="${p.t[0]}"/>
-         <rect y="128" width="358" height="108" fill="${p.t[1]}"/>
-         <path d="M40 150h60M150 160h80M250 146h56M90 176h70" stroke="${p.b}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
-         <path d="M196 150 h40 l-8 10 h-24 z" fill="#3B2A22"/><path d="M216 150 V122 L234 146 Z" fill="#F4EBDD"/>` + CHAO(p.t[2]) },
-    { nome: "oliveiras", luz: [
-        { ceu:["#F1E9D2","#D9D8B4","#A9B58C"], sol:["#FFFBEE","#F7EBC4"], t:["#8E9C68","#6B7A4C","#3E4A2C"] },
-        { ceu:["#F5D9B0","#E2B285","#B98A6A"], sol:["#FFF4DC","#FFD8A0"], t:["#9A8A5A","#76693F","#463C22"] } ],
-      d: p => FUNDO(p,270,66,18) + `<path d="M0 140 C70 116 150 132 220 122 C280 114 320 126 358 120 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <g fill="#5E6E45"><ellipse cx="70" cy="142" rx="20" ry="14"/><ellipse cx="112" cy="138" rx="16" ry="12"/><ellipse cx="250" cy="134" rx="18" ry="13"/><ellipse cx="300" cy="140" rx="22" ry="15"/></g>
-         <g stroke="#4A3B2A" stroke-width="3"><path d="M70 154v12M112 148v12M250 145v12M300 153v12"/></g>
-         <path d="M0 176 C90 160 170 178 250 166 C300 159 330 168 358 164 L358 236 L0 236 Z" fill="${p.t[1]}"/>` + CHAO(p.t[2]) },
-    { nome: "dunas", luz: [
-        { ceu:["#F8E7C8","#F2CC94","#E3A866"], sol:["#FFF8E4","#FFE3A2"], t:["#E0A55E","#C9884A","#8C5A2C"] },
-        { ceu:["#F2C1A0","#D9877A","#8F5F7A"], sol:["#FFEBD2","#FFB98A"], t:["#C47A58","#A15E48","#5E3430"] } ],
-      d: p => FUNDO(p,110,80,20) + `<path d="M0 150 C50 130 110 120 170 138 C220 152 270 126 358 132 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M0 176 C60 160 120 150 200 168 C260 182 310 160 358 164 L358 236 L0 236 Z" fill="${p.t[1]}"/>
-         <path d="M170 138 C200 146 220 150 240 148" stroke="#FFF1D8" stroke-width="2" fill="none" opacity=".45"/>` + CHAO(p.t[2]) },
-    { nome: "pinheiros", luz: [
-        { ceu:["#E5EEE6","#C4D9CC","#97B8A6"], sol:["#FFFFF6","#F2F4E2"], t:["#6E8E78","#4C6B57","#2A3F32"] },
-        { ceu:["#F3D2B4","#DDA486","#8A7586"], sol:["#FFF0DA","#FFC994"], t:["#6F6A5E","#4E4A44","#2C2A28"] } ],
-      d: p => FUNDO(p,90,60,16) + `<path d="M0 150 C80 132 160 146 240 136 C290 130 330 138 358 134 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <g fill="${p.t[1]}">${[[200,150],[226,144],[252,152],[280,140],[306,150],[332,144],[40,158],[64,152]].map(([x,y]) => `<path d="M${x} ${y-44} L${x+14} ${y} L${x-14} ${y} Z"/>`).join("")}</g>` + CHAO(p.t[2]) },
-    { nome: "rio", luz: [
-        { ceu:["#E7F0E2","#C9DDB8","#A5C38E"], sol:["#FFFFF2","#F6F2D6"], t:["#8FB070","#6E9256","#3E5A30"], b:"#BFE1EA" },
-        { ceu:["#F6DDB9","#EBB98C","#C48D74"], sol:["#FFF4DE","#FFD9A4"], t:["#A79060","#857244","#4C3F24"], b:"#FFD9AE" } ],
-      d: p => FUNDO(p,280,60,18) + `<path d="M0 128 C70 112 150 126 230 116 C290 108 330 118 358 114 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M170 118 C150 140 210 150 180 170 C150 190 220 205 200 236 L240 236 C262 205 196 190 226 170 C256 150 196 140 212 118 Z" fill="${p.b}" opacity=".85"/>
-         <path d="M0 166 C60 156 120 170 168 164 L168 236 L0 236 Z" fill="${p.t[1]}"/><path d="M248 166 C290 158 330 166 358 162 L358 236 L248 236 Z" fill="${p.t[1]}"/>` + CHAO(p.t[2]) },
-    { nome: "arco-íris", luz: [
-        { ceu:["#DDE9F2","#C7D9E6","#A8C2D6"], sol:["#FFFFFF","#F5F3E6"], t:["#86A66E","#668A55","#3A532F"] },
-        { ceu:["#E9DCE6","#D6C2D2","#B2A1B8"], sol:["#FFF8F0","#F4E0D0"], t:["#8C9A6E","#6C7A52","#3E472E"] } ],
-      d: p => FUNDO(p,0,0,0) + `<g fill="none" stroke-width="7" opacity=".55">${["#E57373","#F2A65A","#F4D35E","#7FBF7F","#6FA8DC","#8E7CC3"].map((c,i) => `<path d="M40 ${170} A140 ${120 - i*0} 0 0 1 ${320} 170" stroke="${c}" transform="translate(0 ${i*7}) scale(1 ${1 - i*0.02})"/>`).join("")}</g>
-         <path d="M0 150 C70 132 150 146 230 136 C290 130 330 140 358 136 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M0 174 C90 160 170 176 250 166 C300 160 330 168 358 164 L358 236 L0 236 Z" fill="${p.t[1]}"/>` + CHAO(p.t[2]) },
-    { nome: "muralhas", luz: [
-        { ceu:["#F4E6CC","#EACB9E","#D7A675"], sol:["#FFF8E6","#FFE4B0"], t:["#C9A273","#A88356","#5F4630"] },
-        { ceu:["#F1C9A8","#D88F7E","#7C5E78"], sol:["#FFEAD4","#FFB892"], t:["#A97762","#875A4C","#43302E"] } ],
-      d: p => FUNDO(p,270,62,18) + `<path d="M0 146 C80 136 160 144 240 138 C290 134 330 140 358 138 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M40 150 V118 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 V102 h22 V118 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 V150 Z" fill="${p.t[1]}"/>
-         <path d="M150 102 a11 11 0 0 1 22 0" fill="${p.t[1]}"/><path d="M155 150 v-14 a6 6 0 0 1 12 0 v14 Z" fill="${p.t[2]}"/>` + CHAO(p.t[2]) },
-    { nome: "oásis", luz: [
-        { ceu:["#F7EBCF","#EED3A2","#E0B47A"], sol:["#FFFBEA","#FFE8B2"], t:["#E2B572","#5FA3A0","#7A5530"] },
-        { ceu:["#F4CDB0","#E19A82","#9A6D86"], sol:["#FFEEDA","#FFC398"], t:["#C9895E","#5E7F8C","#55352A"] } ],
-      d: p => FUNDO(p,90,70,18) + `<path d="M0 150 C80 140 160 148 240 142 C290 138 330 144 358 142 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <ellipse cx="236" cy="166" rx="70" ry="9" fill="${p.t[1]}" opacity=".85"/>
-         ${[[214,162,-6],[250,160,8]].map(([x,y,r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y} C${x-2} ${y-30} ${x+2} ${y-50} ${x} ${y-62}" stroke="#4A3524" stroke-width="4" fill="none"/>
-           <g fill="#3F6B4A"><path d="M${x} ${y-62} q-26 -4 -36 14 q18 -14 36 -10Z"/><path d="M${x} ${y-62} q26 -4 36 14 q-18 -14 -36 -10Z"/><path d="M${x} ${y-62} q-12 -22 -32 -22 q20 6 32 20Z"/><path d="M${x} ${y-62} q12 -22 32 -22 q-20 6 -32 20Z"/></g></g>`).join("")}` + CHAO(p.t[2]) },
-    { nome: "raios de luz", luz: [
-        { ceu:["#E3EAF2","#C8D5E4","#A9BACE"], sol:["#FFFFFF","#FFF8E2"], t:["#8C9DB0","#6B7D92","#3C4A5C"] },
-        { ceu:["#F2D7BE","#DDAE92","#A88A8E"], sol:["#FFF6E4","#FFDCAE"], t:["#9A8478","#7A665C","#433834"] } ],
-      d: p => FUNDO(p,0,0,0) + `<g fill="${p.sol[1]}" opacity=".55"><path d="M170 52 L110 236 H150 Z"/><path d="M180 52 L190 236 H230 Z"/><path d="M190 52 L270 236 H310 Z"/></g>
-         <g fill="#FFFFFF" opacity=".9"><ellipse cx="150" cy="54" rx="60" ry="18"/><ellipse cx="200" cy="46" rx="56" ry="20"/><ellipse cx="240" cy="58" rx="46" ry="14"/></g>
-         <path d="M0 160 C80 146 160 158 240 150 C290 145 330 152 358 150 L358 236 L0 236 Z" fill="${p.t[0]}"/>` + CHAO(p.t[2]) },
-    { nome: "tenda", luz: [
-        { ceu:["#F5E2C2","#EAC08E","#D39662"], sol:["#FFF6E0","#FFDCA0"], t:["#D2A066","#A8774A","#6A4628"] },
-        { ceu:["#2A2F55","#4A4A78","#8A6A88"], sol:["#FFF3D6","#FFF3D6"], t:["#5C4E62","#3E3448","#221C2C"] } ],
-      d: p => FUNDO(p,286,56,14) + `<path d="M0 150 C80 138 160 148 240 140 C290 135 330 142 358 140 L358 236 L0 236 Z" fill="${p.t[0]}"/>
-         <path d="M150 166 L186 120 L222 166 Z" fill="#E9DCC6"/><path d="M186 120 L222 166 L240 166 L200 120 Z" fill="#C9B89C"/><path d="M180 166 L186 146 L192 166 Z" fill="${p.t[2]}"/>
-         <path d="M0 178 C90 166 170 180 250 172 C300 167 330 174 358 172 L358 236 L0 236 Z" fill="${p.t[1]}"/>` + CHAO(p.t[2]) }
-  ];
-  // dia N do ciclo de 30: cenas se alternam (nunca a mesma paisagem em dias seguidos)
-  function cenaDoDiaIdx(d){
-    const dias = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-    const n = CENAS.length;
-    const k = ((dias % (n * 2)) + n * 2) % (n * 2);
-    return { cena: k % n, luz: Math.floor(k / n) };
+  // ── Cena do dia: a paisagem (cenas.js) amanhece conforme as leituras são marcadas ──
+  function primeiraLeitura(st, d){
+    const it = buildPlanForYear(st)[ymd(d)]?.guidedList?.[0];
+    return it || { book: "Salmos", chapter: 23 };
   }
-  function aplicarCena(d){
-    const svg = document.getElementById("hojeCena");
-    if (!svg) return;
-    const { cena, luz } = cenaDoDiaIdx(d);
-    const chave = `${cena}-${luz}`;
-    if (svg.dataset.cena === chave) return;
-    const c = CENAS[cena];
-    svg.innerHTML = c.d(c.luz[luz]) + `<rect width="358" height="236" fill="url(#hjVeu)"/>`;
-    svg.dataset.cena = chave;
+  // 0 = nada lido (noite) … 3 = dia concluído (sol alto)
+  function luzDoDia(p, state, key){
+    if (state.days?.[key]?.done) return 3;
+    const blocos = (p?.blocks || []).filter(b => b.list?.length);
+    if (!blocos.length) return 0;
+    const lidos = capsLidos(state, key);
+    const parte = blocos.reduce((n, b) => n + b.list.filter(it => lidos.has(refCap(it))).length / b.list.length, 0) / blocos.length;
+    return Math.min(2.6, parte * 3);
   }
-
 
   function renderHojeMobile(plan, state, today){
     const box = document.getElementById("hojeM");
     if (!box) return;
-    aplicarCena(today);
-
     atualizarSaudacao(today);
 
     const key = ymd(today);
     const p = plan[key];
+    const itCena = p?.guidedList?.[0] || { book: "Salmos", chapter: 23 };
+    try { Cena.mostrar(itCena.book, itCena.chapter, p?.active ? luzDoDia(p, state, key) : 3); } catch(e){ console.warn("cena", e); }
+    const seqTopo = calcStreak(state, today), leuHoje = !!state.days?.[key]?.done;
+    const topoSeq = document.getElementById("topoSeq");
+    topoSeq.innerHTML = `${SVG_CHECK}<b>${seqTopo}</b>`;
+    topoSeq.classList.toggle("acesa", seqTopo > 0);
+    topoSeq.setAttribute("aria-label", `${seqTopo} ${seqTopo === 1 ? "dia seguido" : "dias seguidos"}${leuHoje ? "" : ". Leia hoje para manter"}`);
     const dentro = inPlan(today, state) && p?.active;
 
     // ── Devocional (1ª leitura do dia) ──
@@ -3644,6 +3543,7 @@ function updateLateUI(state){
       document.getElementById("hojeDevoAnt").disabled = pos <= 0;
       document.getElementById("hojeDevoProx").disabled = pos < 0 || pos >= todos.length - 1;
       const frase = document.getElementById("hojeFrase");
+      document.getElementById("hojeTema").textContent = devo?.tema || ref;
       const perg = document.getElementById("hojePergunta");
       const btn = document.getElementById("hojeHeroBtn");
       const estudoEl = document.getElementById("hojeEstudo");
@@ -3704,6 +3604,7 @@ function updateLateUI(state){
     const diaN = diaDaSequencia(state, today) + 1;
     const feitos = Object.keys(plan).filter(k => state.days?.[k]?.done).length;
     document.getElementById("hojeDia").textContent = dentro ? `Dia ${diaN} de 365` : "";
+    document.getElementById("hojeKicker").dataset.dia = dentro ? `Dia ${diaN} de 365` : "";
     document.getElementById("hojeBarra").style.width = `${Math.round((feitos / planoDias) * 100)}%`;
 
     const lista = document.getElementById("hojeLista");
@@ -3764,13 +3665,18 @@ function updateLateUI(state){
           marco = `<div class="hojeMarco"><svg class="chama acesa" viewBox="0 0 22 26" aria-hidden="true"><path fill="currentColor" d="M11 1c2 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-13z"/></svg><span>Próximo marco: <b>${escapeHtml(prox.nome)}</b> · ${faltam === 1 ? "falta 1 dia" : `faltam ${faltam} dias`}</span></div>`;
         }
       } catch(_){}
-      html = `<button type="button" class="hojeItem hojeFeito" data-idx="0">
-        <span class="hojeCheck">${SVG_CHECK}</span>
-        <span class="hojeTxt"><span class="hojeRef">Leitura concluída</span><span class="hojeTrilha">${escapeHtml(refs)}</span></span>
-      </button>${marco}`;
+      const amanha = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      const pAm = plan[ymd(amanha)], itAm = pAm?.guidedList?.[0];
+      let cartaoAmanha = "";
+      if (itAm){
+        const blAm = (pAm.blocks || []).find(b => b.list?.length);
+        const temaAm = DEVOTIONALS[refCap(itAm)]?.tema;
+        cartaoAmanha = `<div class="hojeAmanha"><span class="mini">${Cena.miniatura(itAm.book, itAm.chapter, .5)}</span><span class="hojeTxt"><small>Amanhã</small><b>${escapeHtml(temaAm || blAm.text)}</b>${temaAm ? `<small>${escapeHtml(blAm.text)}</small>` : ""}</span></div>`;
+      }
+      html = `<button type="button" class="hojeAmanheceu" data-idx="0" aria-label="Leitura concluída: ${escapeHtml(refs)}. Abrir de novo"><b>Amanheceu.</b><span>${escapeHtml(refs)}</span></button>${marco}${cartaoAmanha}`;
     }
     lista.innerHTML = html;
-    lista.querySelectorAll(".hojeItem").forEach(el => {
+    lista.querySelectorAll(".hojeItem, .hojeAmanheceu").forEach(el => {
       el.addEventListener("click", () => {
         // com pacote de atraso ativo, a navegação é pela lista do pacote
         if (temPacote) openGuidedAtIndex(idx);
@@ -3801,7 +3707,7 @@ function updateLateUI(state){
     const acoes = [];
     if (!done) acoes.push(["Marcar como lido", "", () => finishTodayReading()]);
     if (!done) acoes.push(["Diário", "", () => document.getElementById("mainDiaryBtn")?.click()]);   // concluído: o botão principal já leva ao diário
-    if (late > 0 && !temPacote) acoes.push([`Pôr em dia (${late} ${late === 1 ? "dia" : "dias"})`, " atraso", () => openCatchUpPack()]);
+    if (late > 0 && !temPacote) acoes.push([`Pôr em dia (${late})`, " atraso", () => openCatchUpPack()]);
     acoes.forEach(([txt, cls, fn]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "hojeLink" + cls; b.textContent = txt;
@@ -3873,21 +3779,20 @@ function updateLateUI(state){
     return linhas;
   }
   async function desenharVersiculo(v, d){
-    try { await Promise.all([document.fonts.load('500 60px "Literata"'), document.fonts.load('600 30px "Inter"')]); } catch(e){}
+    try { await Promise.all([document.fonts.load('500 60px "Literata"'), document.fonts.load('600 30px "Gabarito"')]); } catch(e){}
     const S = 1080;
     const cv = document.createElement("canvas"); cv.width = cv.height = S;
     const g = cv.getContext("2d");
     // fundo: a mesma cena que está na tela hoje
-    const { cena, luz } = cenaDoDiaIdx(d);
-    const c = CENAS[cena];
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 358 236" preserveAspectRatio="xMidYMid slice">${c.d(c.luz[luz])}</svg>`;
+    const it = primeiraLeitura(ensureStateDefaults(loadState()), d);
+    const svg = Cena.imagem(it.book, it.chapter, 1.6, S);
     const img = new Image();
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     await img.decode();
     g.drawImage(img, 0, 0, S, S);
     // véu escuro para o texto ler bem em qualquer cena
     const veu = g.createLinearGradient(0, 0, 0, S);
-    veu.addColorStop(0, "rgba(30,18,12,.30)"); veu.addColorStop(.45, "rgba(30,18,12,.55)"); veu.addColorStop(1, "rgba(30,18,12,.85)");
+    veu.addColorStop(0, "rgba(15,12,50,.28)"); veu.addColorStop(.45, "rgba(15,12,50,.52)"); veu.addColorStop(1, "rgba(30,18,12,.85)");
     g.fillStyle = veu; g.fillRect(0, 0, S, S);
 
     // texto: começa grande e diminui até caber
@@ -3906,14 +3811,14 @@ function updateLateUI(state){
     g.textAlign = "center"; g.fillStyle = "#FFFFFF";
     g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 18; g.shadowOffsetY = 2;
     linhas.forEach(l => { g.fillText(l, S / 2, y); y += lh; });
-    g.font = `600 ${refTam}px Inter, system-ui, sans-serif`;
+    g.font = `600 ${refTam}px Gabarito, system-ui, sans-serif`;
     g.fillStyle = "#FFE3B0";
     g.fillText(v.ref, S / 2, y - lh + tam * .38 + gap + refTam);
     // rodapé
     g.shadowBlur = 8;
-    g.font = "600 28px Inter, system-ui, sans-serif"; g.fillStyle = "rgba(255,246,222,.92)";
+    g.font = "600 28px Gabarito, system-ui, sans-serif"; g.fillStyle = "rgba(255,246,222,.92)";
     g.fillText("Ler Bíblia · lerbiblia.vercel.app", S / 2, S - 78);
-    g.font = "500 22px Inter, system-ui, sans-serif"; g.fillStyle = "rgba(255,246,222,.7)";
+    g.font = "500 22px Gabarito, system-ui, sans-serif"; g.fillStyle = "rgba(255,246,222,.7)";
     g.fillText("Texto: Bíblia Livre (CC BY 4.0)", S / 2, S - 42);
     return await new Promise((ok, falha) => cv.toBlob(b => b ? ok(b) : falha(new Error("o navegador não gerou a imagem.")), "image/png"));
   }
@@ -4026,6 +3931,8 @@ function updateLateUI(state){
     document.getElementById("planoAtraso").textContent = late > 0 ? `${late} ${late === 1 ? "dia" : "dias"}` : "Em dia";
     document.getElementById("planoAtrasoSub").textContent = "Atraso";
 
+    try { renderCaminho(state, today); } catch(e){ console.warn("caminho", e); }
+
     // próximo marco da sequência
     const prox = MARCOS_SEQUENCIA.find(m => streak < m.dias);
     document.getElementById("mLampMarco").textContent = streak === 0
@@ -4112,6 +4019,75 @@ function updateLateUI(state){
     notaBtn.textContent = state.days?.[sel]?.note ? "Anotação ✓" : "Anotação";
     notaBtn.onclick = () => { selBox.classList.toggle("comNota"); if (selBox.classList.contains("comNota")) nota.focus(); };
   }
+
+  // ── Caminho: os lugares da história bíblica, no dia em que o plano chega a cada um ──
+  const LUGARES = [
+    ["Jardim","Gênesis",1],["Arca","Gênesis",7],["Tenda de Abraão","Gênesis",15],["Egito","Êxodo",1],["Mar aberto","Êxodo",14],["Sinai","Êxodo",19],["Tabernáculo","Levítico",1],["Jericó","Josué",6],
+    ["Campos de Rute","Rute",2],["Trono de Davi","2 Samuel",5],["Templo","1 Reis",6],["Muralhas","Neemias",3],["Babilônia","Daniel",1],["Belém","Mateus",2],["Galileia","Mateus",8],["Calvário","Mateus",27],["Túmulo vazio","Mateus",28],
+    ["Pentecostes","Atos",2],["Naufrágio","Atos",27],["Cidade santa","Apocalipse",21]];
+  const _cacheLugares = {};
+  function lugaresDoPlano(modo){
+    if (_cacheLugares[modo]) return _cacheLugares[modo];
+    const seq = sequenciaDoPlano(modo), out = [];
+    let desde = 0;
+    LUGARES.forEach(([nome, book, chapter]) => {
+      for (let i = desde; i < seq.length; i++){
+        if (seq[i].guidedList.some(it => it.book === book && it.chapter === chapter)){ out.push({ nome, book, chapter, dia: i + 1 }); desde = i; return; }
+      }
+    });
+    return (_cacheLugares[modo] = out);
+  }
+  const CAM_POS = [[72,372],[196,384],[318,342],[250,254],[112,262],[64,160],[186,142],[312,72]];
+  let camPagina = null, camEscolhido = null, camVista = "mapa";
+  try { camVista = localStorage.getItem("lerbiblia_caminho") || "mapa"; } catch(_){}
+  function renderCaminho(state, today){
+    const box = document.getElementById("camSvg");
+    if (!box) return;
+    document.getElementById("planoM").classList.toggle("verCal", camVista === "cal");
+    document.querySelectorAll("#camSeg button").forEach(b => { b.classList.toggle("on", b.dataset.v === camVista); b.setAttribute("aria-pressed", b.dataset.v === camVista); });
+    const lug = lugaresDoPlano(state.planMode), N = CAM_POS.length;
+    const hojeN = inPlan(today, state) ? diaDaSequencia(state, today) + 1 : 366;
+    let atual = -1; lug.forEach((l, i) => { if (l.dia <= hojeN) atual = i; });
+    const paginas = Math.max(1, Math.ceil((lug.length - 1) / (N - 1)));           // o último de uma página abre a seguinte
+    if (camPagina === null) camPagina = Math.min(paginas - 1, Math.floor(Math.max(0, atual) / (N - 1)));
+    camPagina = Math.max(0, Math.min(paginas - 1, camPagina));
+    const ini = camPagina * (N - 1), vis = lug.slice(ini, ini + N), mapa = mapaLeitura(state);
+    const lido = l => !!mapa.porLivro.get(l.book)?.has(l.chapter);
+    const esc = camEscolhido !== null && vis[camEscolhido - ini] ? camEscolhido : null;
+    const prox = lug[atual + 1], alvo = esc !== null ? lug[esc] : null;
+    const em = n => n === 1 ? "amanhã" : `em ${n} dias`;
+    document.getElementById("camTit").textContent = alvo ? alvo.nome : (prox ? `Próximo lugar: ${prox.nome}` : "Você chegou ao fim do caminho");
+    document.getElementById("camSub").innerHTML = alvo
+      ? `${escapeHtml(refCap(alvo))} · ${lido(alvo) ? "lido" : (alvo.dia <= hojeN ? "ainda não lido" : `chega ${em(alvo.dia - hojeN)}`)} <button type="button" id="camLer">Ler</button>`
+      : (prox ? `${escapeHtml(refCap(prox))} · ${em(prox.dia - hojeN)}` : "Toque em um lugar para ler de novo.");
+    document.getElementById("camLer")?.addEventListener("click", () => abrirLivre(alvo.book, alvo.chapter));
+    document.getElementById("camAnt").disabled = camPagina === 0;
+    document.getElementById("camProx").disabled = camPagina >= paginas - 1;
+    const trecho = pts => pts.map((p, i) => { if (!i) return `M${p}`; const q = pts[i-1], m = (q[0] + p[0]) / 2; return `C${m} ${q[1] + (i % 2 ? 26 : -26)} ${m} ${p[1] + (i % 2 ? 26 : -26)} ${p}`; }).join("");
+    const pts = vis.map((_, i) => CAM_POS[i]), ate = Math.max(0, Math.min(vis.length, atual - ini + 1));
+    box.innerHTML = `<defs><radialGradient id="camHalo"><stop stop-color="#FFE08A" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A2B" stop-opacity="0"/></radialGradient><clipPath id="camBola"><circle r="30"/></clipPath></defs>
+      <path d="${trecho(pts)}" class="camFio"/>${ate > 1 ? `<path d="${trecho(pts.slice(0, ate))}" class="camFio aceso"/>` : ""}
+      ${vis.map((l, i) => {
+        const [x, y] = CAM_POS[i], g = ini + i, passou = g <= atual, on = lido(l), aqui = g === atual;
+        const mini = Cena.miniatura(l.book, l.chapter, on ? 3 : passou ? 1 : 0).replace("<svg ", '<svg x="-30" y="-30" width="60" height="60" ');
+        return `<g class="camLugar${passou ? " passou" : ""}${on ? " lido" : ""}${aqui ? " aqui" : ""}${esc === g ? " sel" : ""}" data-g="${g}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${escapeHtml(`${l.nome}, ${refCap(l)}${on ? ", lido" : ""}`)}">${aqui ? '<circle r="60" fill="url(#camHalo)"/>' : ""}<g clip-path="url(#camBola)"><circle r="30" fill="#2A2369"/><g opacity="${passou ? 1 : .55}">${mini}</g></g><circle r="31" class="aro"/><text y="49">${escapeHtml(l.nome)}</text></g>`;
+      }).join("")}`;
+    box.querySelectorAll(".camLugar").forEach(el => {
+      const ir = () => { const g = Number(el.dataset.g); camEscolhido = camEscolhido === g ? null : g; renderCaminho(ensureStateDefaults(loadState()), new Date()); };
+      el.addEventListener("click", ir);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); ir(); } });
+    });
+  }
+  const camRedesenhar = () => renderCaminho(ensureStateDefaults(loadState()), new Date());
+  document.getElementById("camAnt")?.addEventListener("click", () => { camPagina--; camEscolhido = null; camRedesenhar(); });
+  document.getElementById("camProx")?.addEventListener("click", () => { camPagina++; camEscolhido = null; camRedesenhar(); });
+  document.getElementById("camSeg")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    camVista = b.dataset.v;
+    try { localStorage.setItem("lerbiblia_caminho", camVista); } catch(_){}
+    camRedesenhar();
+  });
+  document.getElementById("topoSeq")?.addEventListener("click", () => document.querySelector('#tabBar .tabBtn[data-alvo="Progresso"]')?.click());
 
   function irParaMes(mi){
     const st = ensureStateDefaults(loadState());
@@ -4251,6 +4227,7 @@ function updateLateUI(state){
         if (window.innerWidth > 520){
           // computador: uma tela por vez
           document.body.dataset.aba = btn.dataset.alvo;
+          document.body.dataset.tela = btn.dataset.alvo;
           bar.querySelectorAll(".tabBtn").forEach(b => {
             const on = b === btn;
             b.classList.toggle("on", on);
@@ -4276,6 +4253,7 @@ function updateLateUI(state){
         if (d < menor){ menor = d; ativo = c.dataset.panel; }
       });
       const aba = abaDoPainel[ativo] || "Hoje";
+      document.body.dataset.tela = aba;
       bar.querySelectorAll(".tabBtn").forEach(b => {
         const on = b.dataset.alvo === aba;
         b.classList.toggle("on", on);
@@ -4945,6 +4923,16 @@ b.addEventListener("click", ()=>{
 
     document.getElementById("openingRef").textContent = ref;
     document.getElementById("openingText").textContent = trecho;
+    document.getElementById("openingText").classList.toggle("longo", trecho.length > 95);
+    // no computador a abertura leva a própria paisagem; no celular ela já está atrás, na tela inteira
+    try {
+      if (window.innerWidth > 520){
+        const it = primeiraLeitura(ensureStateDefaults(loadState()), new Date());
+        const fundo = document.createElement("div");
+        fundo.className = "openingCena"; fundo.innerHTML = Cena.larga(it.book, it.chapter, 0);
+        el.prepend(fundo);
+      }
+    } catch(_){}
     el.classList.add("show");
     el.setAttribute("aria-hidden","false");
 
@@ -4973,11 +4961,11 @@ b.addEventListener("click", ()=>{
     { v: 13, titulo: "Confie",   convite: "Peça proteção e força contra a tentação." }
   ];
   const MO_FUNDOS = {
-    devocional: "linear-gradient(160deg,#5b6b52,#24301f)",
-    leitura:    "linear-gradient(160deg,#2f5d73,#142a35)",
-    reflexao:   "linear-gradient(160deg,#8a5a3c,#3d2216)",
-    oracao:     "linear-gradient(160deg,#4a4470,#1d1a33)",
-    fim:        "linear-gradient(160deg,#2C7A57,#123825)"
+    devocional: "linear-gradient(170deg,#4C35C9,#1B1650)",
+    leitura:    "linear-gradient(170deg,#1767CC,#122457)",
+    reflexao:   "linear-gradient(170deg,#C2457F,#4A1C55)",
+    oracao:     "linear-gradient(170deg,#7A3D9E,#231A66)",
+    fim:        "linear-gradient(170deg,#E9833A,#8A2F5E)"
   };
   let moCartoes = [], moI = 0, moRetomar = false, moReflexaoInicial = null;
 
@@ -5041,10 +5029,9 @@ b.addEventListener("click", ()=>{
     // fundo: o versículo usa a mesma paisagem do dia; os outros, uma cor própria
     if (cartao.id === "versiculo"){
       try {
-        const { cena, luz } = cenaDoDiaIdx(d.hoje);
-        const cn = CENAS[cena];
-        fundo.style.background = "#2A1A12";
-        fundo.innerHTML = `<svg viewBox="0 0 358 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${cn.d(cn.luz[luz])}</svg><span class="moVeu"></span>`;
+        const it = d.primeira || { book: "Salmos", chapter: 23 };
+        fundo.style.background = "#17133F";
+        fundo.innerHTML = `${Cena.cheia(it.book, it.chapter, d.done ? 3 : 1)}<span class="moVeu"></span>`;
       } catch(_){ fundo.innerHTML = ""; fundo.style.background = MO_FUNDOS.devocional; }
     } else {
       fundo.innerHTML = "";
@@ -5317,17 +5304,17 @@ b.addEventListener("click", ()=>{
     fundo.addColorStop(0, "#3b2a5c"); fundo.addColorStop(1, "#141026");
     g.fillStyle = fundo; g.fillRect(0, 0, S, S);
     g.textAlign = "center";
-    g.fillStyle = "#F3D38A"; g.font = "600 34px Inter, system-ui, sans-serif";
+    g.fillStyle = "#F3D38A"; g.font = "600 34px Gabarito, system-ui, sans-serif";
     g.fillText(`MEU ${d.ano} NA BÍBLIA`, S / 2, 170);
     const linhas = [[fmtN(d.dias), d.dias === 1 ? "dia de leitura" : "dias de leitura"], [fmtN(d.capitulos), d.capitulos === 1 ? "capítulo" : "capítulos"], [String(d.recorde), "dias seguidos (recorde)"]];
     let y = 310;
     linhas.forEach(([n, t]) => {
       g.fillStyle = "#FFFFFF"; g.font = "500 112px Literata, Georgia, serif"; g.fillText(n, S / 2, y);
-      g.fillStyle = "rgba(255,255,255,.8)"; g.font = "500 36px Inter, system-ui, sans-serif"; g.fillText(t, S / 2, y + 56);
+      g.fillStyle = "rgba(255,255,255,.8)"; g.font = "500 36px Gabarito, system-ui, sans-serif"; g.fillText(t, S / 2, y + 56);
       y += 205;
     });
-    if (d.natal !== null && d.natal > 0){ g.fillStyle = "#F3D38A"; g.font = "600 34px Inter, system-ui, sans-serif"; g.fillText(`Desafio de Natal: ${d.natal} de ${DESAFIO_TOTAL}`, S / 2, y - 25); }
-    g.fillStyle = "rgba(255,246,222,.92)"; g.font = "600 28px Inter, system-ui, sans-serif";
+    if (d.natal !== null && d.natal > 0){ g.fillStyle = "#F3D38A"; g.font = "600 34px Gabarito, system-ui, sans-serif"; g.fillText(`Desafio de Natal: ${d.natal} de ${DESAFIO_TOTAL}`, S / 2, y - 25); }
+    g.fillStyle = "rgba(255,246,222,.92)"; g.font = "600 28px Gabarito, system-ui, sans-serif";
     g.fillText("Ler Bíblia · lerbiblia.vercel.app", S / 2, S - 70);
     return await new Promise((ok, falha) => cv.toBlob(b => b ? ok(b) : falha(new Error("o navegador não gerou a imagem.")), "image/png"));
   }
@@ -5576,7 +5563,7 @@ b.addEventListener("click", ()=>{
       btn.textContent = dark ? "☀" : "☾";
       btn.title = dark ? "Mudar para tema claro" : "Mudar para tema escuro";
       btn.setAttribute("aria-label", btn.title);
-      if (meta) meta.setAttribute("content", dark ? "#14110F" : "#FAF8F5");
+      if (meta) meta.setAttribute("content", "#0F0E38");
     };
     btn.addEventListener("click", ()=>{
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -6622,8 +6609,8 @@ function closeReader(){
     "Mateus":"Mt","Marcos":"Mc","Lucas":"Lc","João":"Jo","Atos":"At","Romanos":"Rm","1 Coríntios":"1Co","2 Coríntios":"2Co","Gálatas":"Gl","Efésios":"Ef","Filipenses":"Fp","Colossenses":"Cl","1 Tessalonicenses":"1Ts","2 Tessalonicenses":"2Ts","1 Timóteo":"1Tm","2 Timóteo":"2Tm","Tito":"Tt","Filemom":"Fm","Hebreus":"Hb","Tiago":"Tg","1 Pedro":"1Pe","2 Pedro":"2Pe","1 João":"1Jo","2 João":"2Jo","3 João":"3Jo","Judas":"Jd","Apocalipse":"Ap" };
   // grupos de livros (cor de cada um), na ordem da Bíblia: [nome, cor, último livro do grupo]
   const GRUPOS = {
-    at: [["Lei","#B8452F","Deuteronômio"],["Históricos","#D9822B","Ester"],["Poéticos","#2F8F6B","Cantares"],["Profetas maiores","#7B4BA3","Daniel"],["Profetas menores","#3D6FB0","Malaquias"]],
-    nt: [["Evangelhos","#2A5C8A","João"],["Histórico","#3D8FA8","Atos"],["Cartas de Paulo","#3E8A4F","Filemom"],["Cartas gerais","#6E9A3A","Judas"],["Profecia","#9A7A1E","Apocalipse"]]
+    at: [["Lei","#D8492F","Deuteronômio"],["Históricos","#D97A12","Ester"],["Poéticos","#16895A","Cantares"],["Profetas maiores","#A63A8F","Daniel"],["Profetas menores","#1767CC","Malaquias"]],
+    nt: [["Evangelhos","#1767CC","João"],["Histórico","#0F86A3","Atos"],["Cartas de Paulo","#16895A","Filemom"],["Cartas gerais","#7A8A12","Judas"],["Profecia","#C24A2A","Apocalipse"]]
   };
   function grupoDoLivro(livro){
     for (const t of ["at", "nt"]){
@@ -6648,12 +6635,12 @@ function closeReader(){
     if (i < 0) return null;
     return { book: ref.slice(0, i), chapter: Number(ref.slice(i + 1)) };
   }
-  let mapaCache = null;
+  var mapaCache = null;   // var: a primeira pintura da tela acontece antes desta linha
   // Capítulos que um dia marcado representa. Três casos:
   //  • dia congelado (d.fix): a pessoa trocou de plano depois; valem os capítulos anotados no próprio dia
   //  • antes de 25/11/2026: o plano era fixo em 1º de janeiro para todo mundo, e a data está fora da janela atual
   //  • os demais: a leitura daquela data no plano atual
-  const FIM_PLANO_FIXO = "2026-11-25";
+  var FIM_PLANO_FIXO = "2026-11-25";
   function refsDoDia(st, k, plano){
     const d = st.days?.[k];
     if (!d) return [];
@@ -7100,10 +7087,12 @@ function closeReader(){
     el.classList.add("alvo");
     setTimeout(() => el.scrollIntoView({ block: "center" }), 60);
   }
+  // paisagem de cada tema: [lugar, luz de 0 (noite) a 3 (dia)]
+  const TEMA_CENA = { "Ansiedade":["galileia",1], "Medo":["tenda",0], "Força":["sinai",2], "Esperança":["arca",3], "Fé":["mar",2.4], "Amor":["calvario",1.7], "Perdão":["tumulo",2.6], "Paz":["rebanho",3], "Gratidão":["templo",3], "Cura":["jardim",3], "Raiva":["navio",.8], "Casamento":["campo",2] };
   function renderTemas(){
     const grade = document.getElementById("temasGrade");
     if (!grade) return;
-    grade.innerHTML = TEMAS.map((t, i) => `<button type="button" class="temaBtn" data-tema="${i}">${escapeHtml(t.nome)}<small>${t.grupos.reduce((n, g) => n + g.versos.length, 0)} versículos</small></button>`).join("");
+    grade.innerHTML = TEMAS.map((t, i) => `<button type="button" class="temaBtn" data-tema="${i}"><span class="mini">${Cena.porNome(TEMA_CENA[t.nome]?.[0] || Cena.nomes[i % Cena.nomes.length], TEMA_CENA[t.nome]?.[1] ?? 2, i % 3)}</span>${escapeHtml(t.nome)}<small>${t.grupos.reduce((n, g) => n + g.versos.length, 0)} versículos</small></button>`).join("");
     grade.querySelectorAll(".temaBtn").forEach(b => b.addEventListener("click", () => abrirTema(Number(b.dataset.tema))));
   }
   let temaAberto = { i: 0, g: 0 };
@@ -7675,7 +7664,7 @@ function closeReader(){
   let enviando = false;
 
   // No celular o selo mostra a versão curta (o cabeçalho é de uma linha só)
-  const CURTO = { "☁ Entrar para sincronizar": "☁ Entrar", "⚠ Erro ao sincronizar": "⚠ Erro", "⚠ Não sincronizado": "⚠ Erro", "Abrindo login…": "Abrindo…" };
+  const CURTO = { "☁ Entrar para sincronizar": "☁ Entrar", "⚠ Erro ao sincronizar": "⚠ Erro", "⚠ Não sincronizado": "⚠ Erro", "Abrindo login…": "Abrindo…", "✓ Sincronizado": "✓ Salvo", "Sincronizando…": "Salvando…", "Salvo neste aparelho": "Local" };
   function estadoChip(tipo, texto, titulo){
     chip.className = "chip" + (tipo ? " " + tipo : "");
     chip.innerHTML = "";
